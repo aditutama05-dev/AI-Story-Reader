@@ -18,7 +18,7 @@
   const nav=sidebar.querySelector(".app-nav");
   const workspace=document.createElement("div");workspace.className="workspace";
   const topbar=document.createElement("header");topbar.className="topbar";
-  topbar.innerHTML='<div class="topbar-search"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Cari novel, manga, atau komik..." aria-label="Cari cerita"></div><div class="topbar-spacer"></div><button class="topbar-icon" type="button" aria-label="Notifikasi">♧</button><div class="avatar" aria-label="Profil">✦</div>';
+  topbar.innerHTML='<div class="topbar-search"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Cari novel, manga, atau komik..." aria-label="Cari cerita"></div><div class="topbar-spacer"></div><span class="topbar-icon" aria-hidden="true">♧</span><div class="avatar" aria-label="Profil">✦</div>';
   const pageRoot=document.createElement("div");pageRoot.className="page-root";
   const addView=(id)=>{const view=document.createElement("section");view.className="app-view";view.id="view-"+id;pageRoot.append(view);return view};
   const home=addView("home");
