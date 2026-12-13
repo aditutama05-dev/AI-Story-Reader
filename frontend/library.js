@@ -167,9 +167,9 @@ async function openNarration(chapter){if(!chapter.narration)return;$("title").va
 async function saveChapter(title,narration,originalSource){
  let found=false;
  let next=read().map(s=>({...s,arcs:(s.arcs||[]).map(a=>({...a,volumes:(a.volumes||[]).map(v=>({...v,chapters:(v.chapters||[]).map(ch=>{
-  const selected=window.currentLibraryChapterId&&ch.id===window.currentLibraryChapterId&&ch.title===title;
-  const titleMatch=!window.currentLibraryChapterId&&ch.title===title;
-  if(selected||titleMatch){found=true;return {...ch,narration,originalSource:originalSource||ch.originalSource||"",updatedAt:new Date().toISOString()}}
+  const selected=Boolean(window.currentLibraryChapterId)&&ch.id===window.currentLibraryChapterId;
+  const titleMatch=!window.currentLibraryChapterId&&!found&&ch.title===title;
+  if(selected||titleMatch){found=true;return {...ch,title,narration,originalSource:originalSource||ch.originalSource||"",updatedAt:new Date().toISOString()}}
   return ch;
  })}))}))}));
  if(!found){
