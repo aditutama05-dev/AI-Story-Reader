@@ -137,3 +137,15 @@ body.light-mode .library-arc{background:#edf3fc}
 body.light-mode .activity-item{color:#263854}
 body.light-mode .activity-badge{background:#e4efff;color:#1767c5}
 body.light-mode .app-brand-logo{filter:drop-shadow(0 1px 1px #17243b12)}
+
+
+/* Mobile navigation and accessible search feedback */
+.search-feedback{margin:6px 0 12px;color:var(--muted);font-size:12px;min-height:0}
+.search-feedback:empty{display:none}
+@media(max-width:640px){
+ .app-nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .app-nav::-webkit-scrollbar{display:none}
+ .app-nav button{flex:0 0 68px;min-width:68px;font-size:10px;white-space:nowrap}
+ .app-nav button[aria-current=page]{background:#176fe8}
+ .search-feedback{font-size:11px}
+}
