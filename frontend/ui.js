@@ -152,7 +152,7 @@
   }
   window.novelithNavigate=activate;
   const initial=(()=>{try{return sessionStorage.getItem("novelith-active-view")||"home"}catch(error){return"home"}})();
-  activate(views[initial]?initial:"home");
+  activate(initial==="tts"?"tts":views[initial]?initial:"home");
   const updateStats=()=>{
    const tree=document.getElementById("libraryTree");if(!tree)return;
    if(search.value.trim())search.dispatchEvent(new Event("input",{bubbles:true}));
