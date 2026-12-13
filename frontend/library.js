@@ -185,7 +185,7 @@ async function saveChapter(title,narration,originalSource){
  await persist(next);
  status.textContent="Sumber asli dan narasi disimpan terpisah di perpustakaan.";
 }
-function exportLibrary(){const blob=new Blob([JSON.stringify({format:"ai-story-reader-library",version:1,exportedAt:new Date().toISOString(),series:read()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-story-reader-library.json";a.click();URL.revokeObjectURL(url);status.textContent="Cadangan perpustakaan diunduh."}
+function exportLibrary(){const blob=new Blob([JSON.stringify({format:"ai-story-reader-library",version:1,exportedAt:new Date().toISOString(),series:read()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-story-reader-library.json";a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Cadangan perpustakaan disiapkan untuk diunduh."}
 function mergeById(currentItems,backupItems,childKey){
  const result=Array.isArray(currentItems)?currentItems.map(item=>({...item})): [];
  const positions=new Map(result.filter(item=>item&&item.id).map((item,index)=>[item.id,index]));
