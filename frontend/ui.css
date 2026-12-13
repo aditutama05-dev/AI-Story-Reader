@@ -260,3 +260,54 @@ section:has(#accessibility-heading),section:has(#comic-heading){display:none!imp
 #main-content section[aria-labelledby="editor-heading"]>div:has(#personalApiKey){scroll-margin-top:24px}
 #personalApiKey{border-color:#397bc3;box-shadow:0 0 0 2px #176fe833}
 .app-nav a[href="#personalApiKey"] .nav-icon{font-size:21px}
+
+/* Minimal reader: URL input, audio playback, MP3 download only */
+#main-content>.brand,#main-content>h1,#main-content>.sub,
+#main-content>nav[aria-label="Navigasi cepat"],
+#library-section,section:has(#accessibility-heading),
+section:has(#comic-heading),#continuationUrls,
+#link-panel>label[for="url"],#link-panel>.hint,
+#link-panel>label[for="file"],#link-panel>#file,
+#link-panel>#importFile,#link-panel>#ocrPdf,
+#editor-heading,#main-content>p:has(small){display:none!important}
+#main-content{max-width:860px;padding:clamp(18px,5vw,56px)}
+#main-content section[aria-labelledby="import-heading"],
+#main-content section[aria-labelledby="result-heading"]{margin:0 0 20px;padding:clamp(18px,4vw,32px);border:1px solid #263b61;border-radius:18px;background:#101b30}
+#main-content section[aria-labelledby="import-heading"] h2,
+#main-content section[aria-labelledby="result-heading"] h2{font-size:18px;margin:0 0 16px}
+#main-content #url{min-height:58px;font-size:16px}
+#main-content #importUrl{min-width:88px;min-height:58px;margin:0}
+#main-content .row{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+#main-content #readerStatus{min-height:20px;margin:10px 0 0;font-size:13px}
+#main-content #audio-panel>.card{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#main-content #audio-panel>.card>h3,
+#main-content #audio-panel>.card>p,
+#main-content #audio-panel label,
+#main-content #audio-panel select,
+#main-content #audio-panel #generateMp3,
+#main-content #audio-panel #seekBack,
+#main-content #audio-panel #seekForward,
+#main-content #audio-panel~*,
+#main-content #audio-panel [aria-label="Kontrol pembacaan suara"],
+#main-content #audio-panel .hint,
+#main-content #audio-panel .accessibility-tools,
+#main-content #audio-panel #output,
+#main-content #audio-panel #narrationMetrics{display:none!important}
+#main-content #audio-panel #chapterAudio{display:block;width:100%;min-height:54px;margin:0}
+#main-content #audio-panel #downloadMp3{display:inline-flex!important;margin-top:16px;min-height:50px;padding:12px 22px}
+#main-content #audio-panel #downloadMp3[hidden]{display:none!important}
+.app-sidebar .sidebar-bottom{display:none}
+@media(max-width:640px){
+ .app-shell{grid-template-columns:58px minmax(0,1fr)}
+ .app-sidebar{width:58px;min-height:100dvh;height:100dvh;padding:12px 4px;gap:12px}
+ .app-brand{display:none!important}
+ .app-nav{display:flex;flex-direction:column;gap:10px}
+ .app-nav a{width:48px;min-height:50px;padding:5px 1px;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:9px;text-align:center}
+ .app-nav a .nav-icon{font-size:20px}
+ #main-content{padding:28px 12px}
+ #main-content .row{grid-template-columns:minmax(0,1fr) 72px;gap:7px}
+ #main-content #url{min-width:0;font-size:14px}
+ #main-content #importUrl{width:72px;padding:8px}
+ #main-content section[aria-labelledby="import-heading"],
+ #main-content section[aria-labelledby="result-heading"]{padding:16px;margin-bottom:12px}
+}
