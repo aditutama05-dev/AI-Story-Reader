@@ -119,6 +119,15 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn("function editNotes", library)
         self.assertIn("notesUpdatedAt", library)
 
+    def test_library_hierarchy_supports_moving_and_deleting_nested_items(self):
+        library = (FRONTEND.parent / "library.js").read_text(encoding="utf-8")
+        for function_name in ("moveArc", "moveVolume", "moveChapter", "deleteArc", "deleteVolume"):
+            self.assertIn("async function " + function_name + "(", library)
+        for action_label in ("Pindahkan arc", "Pindahkan volume", "Pindahkan chapter", "Hapus arc", "Hapus volume"):
+            self.assertIn('textContent="' + action_label + '"', library)
+        self.assertIn("destinationVolume.chapters=[...(destinationVolume.chapters||[]),moving]", library)
+        self.assertIn("destinationArc.volumes=[...(destinationArc.volumes||[]),moving]", library)
+
     def test_local_storage_quota_and_persistence_controls_exist(self):
         self.assertIn("navigator.storage.estimate()", HTML)
         self.assertIn("navigator.storage.persist()", HTML)
