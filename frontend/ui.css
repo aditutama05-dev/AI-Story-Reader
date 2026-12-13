@@ -118,7 +118,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 @media(max-width:640px){.app-brand{display:none}}
 
 /* Accessible light theme for the existing theme switch */
-body.light-mode{--bg:#eef3fb;--panel:#fff;--panel2:#f5f8fd;--panel3:#e7eef9;--line:#d4deee;--text:#17243b;--muted:#5f6f88;background:#eef3fb;color:#17243b}
+body.light-mode{color-scheme:light;--bg:#eef3fb;--panel:#fff;--panel2:#f5f8fd;--panel3:#e7eef9;--line:#d4deee;--text:#17243b;--muted:#5f6f88;background:#eef3fb;color:#17243b}
 body.light-mode .app-shell{background:#eef3fb}
 body.light-mode .app-sidebar{background:#fff;border-color:#d8e1ef}
 body.light-mode .app-brand{color:#17243b}
