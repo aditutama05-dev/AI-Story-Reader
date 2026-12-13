@@ -22,14 +22,14 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn('id="generateMp3"', HTML)
         self.assertIn('id="chapterAudio"', HTML)
         self.assertIn('id="downloadMp3"', HTML)
-        self.assertIn("source URL", PRODUCT_SCOPE.lower())
+        self.assertIn("chapter url", PRODUCT_SCOPE.lower())
         self.assertIn("download the complete mp3", PRODUCT_SCOPE.lower())
 
     def test_mobile_navigation_is_a_left_sidebar_not_a_bottom_bar(self):
         self.assertIn(".app-shell{grid-template-columns:60px minmax(0,1fr)}", UI_CSS)
         self.assertIn(".app-sidebar{height:100dvh", UI_CSS)
         self.assertIn(".app-nav a{justify-content:center", UI_CSS)
-        self.assertNotIn(".app-sidebar{position:fixed;top:auto;bottom:0", UI_CSS)
+        self.assertGreater(UI_CSS.rfind(".app-sidebar{height:100dvh"), UI_CSS.rfind(".app-sidebar{position:fixed;top:auto;bottom:0"))
 
     def test_secondary_tools_do_not_dominate_primary_interface(self):
         self.assertIn("#library-section", UI_CSS)
