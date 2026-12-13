@@ -45,7 +45,7 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 .comic-page-actions button{margin:0;padding:9px 11px}
 @media(max-width:620px){.comic-page{grid-template-columns:64px minmax(0,1fr)}.comic-page img{width:64px;height:84px}.comic-page-actions{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:620px){.row{grid-template-columns:1fr}main{padding:26px 14px}.card{padding:17px}}
-</style></head>
+</style><link rel="stylesheet" href="./ui.css"></head>
 <body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1">
 <div class="brand" aria-label="Novelith AI">NOVELITH <span class="brand-ai">AI</span></div>
 <h1>Baca cerita dengan cara baru.</h1>
@@ -890,4 +890,4 @@ $("generateMp3").addEventListener("click",async()=>{
 });
 $("seekBack").addEventListener("click",()=>{const audio=$("chapterAudio");audio.currentTime=Math.max(0,audio.currentTime-15)});
 $("seekForward").addEventListener("click",()=>{const audio=$("chapterAudio");if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+15)});
-</script><script src="./library.js"></script></body></html>
+</script><script src="./library.js"></script><script src="./ui.js" defer></script></body></html>
