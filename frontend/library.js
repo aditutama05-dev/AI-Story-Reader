@@ -154,7 +154,7 @@ async function moveArc(sid,aid){
 async function moveVolume(sid,aid,vid){
  const destinations=[];
  for(const series of read())for(const arc of series.arcs||[])for(const volume of arc.volumes||[]){
-  if(series.id!==sid||arc.id!==aid)destinations.push({seriesId:series.id,arcId:arc.id,label:series.title+" / "+arc.title+" / "+volume.title});
+  if(series.id!==sid||arc.id!==aid||volume.id!==vid)destinations.push({seriesId:series.id,arcId:arc.id,label:series.title+" / "+arc.title+" / "+volume.title});
  }
  if(!destinations.length){status.textContent="Tidak ada arc tujuan lain. Buat arc atau seri lain terlebih dahulu.";return}
  const choice=ask("Pindahkan volume ke tujuan nomor:\n"+destinations.map((d,i)=>(i+1)+". "+d.label).join("\n"));
