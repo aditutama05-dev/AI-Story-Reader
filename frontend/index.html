@@ -47,15 +47,20 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 @media(max-width:620px){.row{grid-template-columns:1fr}main{padding:26px 14px}.card{padding:17px}}
 </style><link rel="stylesheet" href="./ui.css"></head>
 <body><div class="app-shell">
-<aside class="app-sidebar" aria-label="Navigasi utama">
-  <a class="app-brand" href="#main-content" aria-label="Novelith AI"><img class="app-logo" src="./novelith-logo.png" alt="NOVELITH AI" onerror="this.hidden=true"><span>Novelith AI</span></a>
-  <nav class="app-nav" aria-label="Menu utama">
-    <a href="#import-heading"><span class="nav-icon" aria-hidden="true">↗</span><span>Link novel</span></a>
-    <a href="#audio-panel"><span class="nav-icon" aria-hidden="true">♫</span><span>Audio</span></a>
-  </nav>
-  <div class="sidebar-bottom">Baca. Dengarkan. Simpan.</div>
-</aside>
-<a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1">
+
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1"><div class="reader-top-actions"><button type="button" id="openApiSettings" class="settings-trigger" aria-label="Pengaturan API" title="Pengaturan API">⚙</button></div>
+<dialog id="apiSettingsDialog" class="settings-dialog" aria-labelledby="apiSettingsTitle"><form method="dialog" class="settings-card">
+<div class="settings-heading"><div><span class="settings-eyebrow">PENGATURAN</span><h2 id="apiSettingsTitle">API &amp; koneksi AI</h2></div><button type="submit" class="settings-close" aria-label="Tutup">×</button></div>
+<p class="settings-description">Masukkan API key provider. Key disimpan sementara di sesi browser.</p>
+<div><label for="personalApiKey">API key pribadi (opsional)</label><input id="personalApiKey" type="password" autocomplete="off" placeholder="Tempel API key provider pilihan lu"><div class="library-actions"><button id="savePersonalApiKey" type="button" class="secondary">Simpan untuk sesi ini</button><button id="clearPersonalApiKey" type="button" class="secondary">Hapus API key</button></div><p class="hint">Cara memakai API key pribadi: pilih provider di atas, buat akun pada layanan provider, buat API key dari halaman resminya, lalu salin dan tempel key ke kolom ini. Tekan “Simpan untuk sesi ini”. Key hanya tersimpan sementara di sesi browser dan dikirim ke backend melalui HTTPS saat diperlukan; key tidak dimasukkan ke repository dan tidak disimpan permanen oleh website. Penggunaan API dapat berbayar atau memiliki kuota gratis yang berbeda-beda; cek harga dan batas pemakaian provider sebelum digunakan. Biaya penggunaan ditagihkan langsung oleh provider kepada pemilik key. Jangan gunakan perangkat umum dan jangan bagikan key kepada orang lain.</p>
+<ul class="hint">
+<li><a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Buat API key OpenRouter</a> — satu key untuk banyak model; cek harga masing-masing model.</li>
+<li><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Buat API key OpenAI</a> — penggunaan API ditagihkan terpisah dari langganan ChatGPT.</li>
+<li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Buat API key Google Gemini</a> — cek ketersediaan kuota gratis dan aturan billing akun.</li>
+</ul></div>
+<p class="settings-security">Jangan bagikan API key. Penggunaan dan biaya mengikuti ketentuan provider.</p>
+<div class="settings-footer"><button type="submit" class="secondary">Selesai</button></div>
+</form></dialog>
 
 
 <nav class="card" aria-label="Navigasi cepat"><h2>Navigasi</h2><ul><li><a href="#library-heading">Perpustakaan cerita</a></li><li><a href="#accessibility-heading">Aksesibilitas</a></li><li><a href="#import-heading">Impor cerita</a></li><li><a href="#comic-heading">Manga dan manhwa</a></li><li><a href="#editor-heading">Editor chapter</a></li><li><a href="#result-heading">Hasil narasi</a></li></ul></nav>
@@ -111,12 +116,7 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 <h2 id="editor-heading">3. Siapkan chapter</h2>
 <label for="title">Judul chapter / bagian</label><input id="title" placeholder="Contoh: Chapter 1 — Awal Perjalanan">
 <label for="source">Teks sumber</label><textarea id="source" placeholder="Teks hasil impor akan muncul di sini. Lu juga bisa langsung menempel teks chapter..."></textarea><p id="sourceMetrics" class="hint" aria-live="off">0 karakter · 0 kata · batas input 1.000.000 karakter</p>
-<div><label for="personalApiKey">API key pribadi (opsional)</label><input id="personalApiKey" type="password" autocomplete="off" placeholder="Tempel API key provider pilihan lu"><div class="library-actions"><button id="savePersonalApiKey" type="button" class="secondary">Simpan untuk sesi ini</button><button id="clearPersonalApiKey" type="button" class="secondary">Hapus API key</button></div><p class="hint">Cara memakai API key pribadi: pilih provider di atas, buat akun pada layanan provider, buat API key dari halaman resminya, lalu salin dan tempel key ke kolom ini. Tekan “Simpan untuk sesi ini”. Key hanya tersimpan sementara di sesi browser dan dikirim ke backend melalui HTTPS saat diperlukan; key tidak dimasukkan ke repository dan tidak disimpan permanen oleh website. Penggunaan API dapat berbayar atau memiliki kuota gratis yang berbeda-beda; cek harga dan batas pemakaian provider sebelum digunakan. Biaya penggunaan ditagihkan langsung oleh provider kepada pemilik key. Jangan gunakan perangkat umum dan jangan bagikan key kepada orang lain.</p>
-<ul class="hint">
-<li><a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Buat API key OpenRouter</a> — satu key untuk banyak model; cek harga masing-masing model.</li>
-<li><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Buat API key OpenAI</a> — penggunaan API ditagihkan terpisah dari langganan ChatGPT.</li>
-<li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Buat API key Google Gemini</a> — cek ketersediaan kuota gratis dan aturan billing akun.</li>
-</ul></div><div class="row"><div><label for="provider">Provider AI</label><p class="hint">Pilih provider untuk API key pribadi, atau gunakan konfigurasi bersama dari server jika tersedia.</p><select id="provider"><option value="">Provider server / otomatis</option><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option></select></div>
+<div class="row"><div><label for="provider">Provider AI</label><p class="hint">Pilih provider untuk API key pribadi, atau gunakan konfigurasi bersama dari server jika tersedia.</p><select id="provider"><option value="">Provider server / otomatis</option><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option></select></div>
 <div><label for="model">Model (opsional)</label><input id="model" placeholder="Kosongkan untuk model default"></div></div>
 <button id="extractFacts" type="button" class="secondary">Ekstrak fakta kontinuitas otomatis</button>
 <button id="checkContinuity" type="button" class="secondary">Periksa kontradiksi kontinuitas</button>
@@ -124,35 +124,18 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 <button id="go">Buat narasi</button><div class="status" id="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
 </section>
 
-<section class="card" aria-labelledby="result-heading" id="audio-panel"><h2 id="result-heading">Audio Player</h2>
+<section class="card" aria-labelledby="result-heading" id="audio-panel">
+<div class="player-heading"><div><span class="player-eyebrow">NOVELITH AUDIO</span><h2 id="result-heading">Audio player</h2></div><span class="player-live" id="musicState">Menunggu audio</span></div>
 <div class="music-player" id="musicPlayer">
- <div class="music-art" aria-hidden="true"><span>♫</span><i></i><b></b></div>
- <div class="music-meta"><span class="music-kicker">NOVELITH AUDIO</span><strong id="musicTitle">Belum ada audio</strong><small id="musicSubtitle">Audio novel akan tampil di sini</small></div>
- <div class="music-progress"><span id="musicCurrent">0:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Posisi audio"><span id="musicDuration">0:00</span></div>
- <div class="music-controls"><button type="button" id="musicBack" aria-label="Mundur 15 detik">↶15</button><button type="button" id="musicPlay" class="music-play" aria-label="Putar audio" disabled>▶</button><button type="button" id="musicForward" aria-label="Maju 15 detik">15↷</button></div>
- <div class="music-bottom"><span id="musicState">Menunggu audio</span><a id="downloadMp3" hidden download="novelith-audio.mp3">↓ Unduh MP3</a></div>
+<div class="music-art" aria-hidden="true"><span>♫</span><i></i><b></b></div>
+<div class="music-meta"><span class="music-kicker">NOW PLAYING</span><strong id="musicTitle">Belum ada audio</strong><small id="musicSubtitle">Audio novel akan muncul di sini</small></div>
+<div class="music-progress"><span id="musicCurrent">0:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Posisi audio" disabled><span id="musicDuration">0:00</span></div>
+<div class="music-controls"><button type="button" id="musicBack" class="player-utility" aria-label="Mundur 15 detik">⏪</button><button type="button" id="musicPlay" class="music-play" aria-label="Putar audio" disabled><span id="musicPlayIcon">▶</span></button><button type="button" id="musicForward" class="player-utility" aria-label="Maju 15 detik">⏩</button></div>
+<div class="player-options"><label class="speed-control" for="musicSpeed"><span>Kecepatan</span><select id="musicSpeed" aria-label="Kecepatan pemutaran"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select></label><a id="downloadMp3" class="download-audio" hidden download="novelith-audio.mp3">⇩ Unduh MP3</a></div>
 </div>
-<audio id="chapterAudio" preload="metadata" aria-label="Pemutar audio MP3 chapter" hidden></audio>
-<div role="group" aria-label="Kontrol pembacaan suara">
-<button id="play" type="button">Putar narasi dengan TTS</button><button id="pause" type="button" class="secondary">Jeda</button><button id="resume" type="button" class="secondary">Lanjutkan</button><button id="stop" type="button" class="secondary">Hentikan suara</button>
-<label for="speechRate">Kecepatan suara</label><select id="speechRate"><option value="0.75">0,75× lambat</option><option value="0.9">0,9×</option><option value="1" selected>Normal</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option><option value="1.5">1,5×</option></select>
-<label for="voiceSelect">Suara TTS perangkat</label><select id="voiceSelect"><option value="">Otomatis (Bahasa Indonesia jika tersedia)</option></select>
-</div>
-<div class="card" aria-labelledby="mp3-heading">
-<h3 id="mp3-heading">Audio MP3 satu chapter penuh</h3>
-<p class="hint">Buat satu file MP3 untuk seluruh narasi chapter. Pembuatan audio memerlukan koneksi server ke layanan TTS.</p>
-<div class="library-actions"><label for="audioVoice">Suara MP3</label><select id="audioVoice"><option value="id-ID-GadisNeural">Indonesia — Gadis</option><option value="id-ID-ArdiNeural">Indonesia — Ardi</option></select><button id="generateMp3" type="button">Buat MP3 lengkap</button><button id="seekBack" type="button" class="secondary" disabled>Mundur 15 detik</button><button id="seekForward" type="button" class="secondary" disabled>Maju 15 detik</button></div>
-<audio id="chapterAudio" controls preload="none" aria-label="Pemutar audio MP3 chapter" style="width:100%;margin-top:12px"></audio>
-<a id="downloadMp3" class="secondary" hidden download="ai-story-reader-chapter.mp3">Unduh MP3</a>
-</div>
-<p class="hint">TalkBack dapat membaca teks narasi di bawah ini seperti teks web biasa. Tombol TTS adalah pilihan tambahan; suara yang tersedia bergantung pada Android/browser dan paket suara yang terpasang.</p>
-<div class="accessibility-tools" role="group" aria-label="Bookmark dan progres membaca">
-<button id="saveBookmark" type="button" class="secondary">Tandai posisi</button>
-<button id="resumeReading" type="button" class="secondary" disabled>Lanjutkan membaca</button>
-<button id="clearProgress" type="button" class="secondary" disabled>Hapus progres tersimpan</button>
-</div>
-<article class="output" id="output" tabindex="0" role="region" aria-label="Teks lengkap hasil narasi"></article>
-<p id="narrationMetrics" class="hint" aria-live="off">Belum ada narasi.</p>
+<audio id="chapterAudio" preload="metadata" aria-label="Audio novel" hidden></audio>
+<div class="player-compat" hidden><button id="play" type="button"></button><button id="pause" type="button"></button><button id="resume" type="button"></button><button id="stop" type="button"></button><select id="speechRate"><option value="1" selected>1×</option></select><select id="voiceSelect"><option value="">Otomatis</option></select><select id="audioVoice"><option value="id-ID-GadisNeural">Gadis</option><option value="id-ID-ArdiNeural">Ardi</option></select><button id="seekBack" type="button" disabled></button><button id="seekForward" type="button" disabled></button></div>
+<article class="output" id="output" tabindex="0" role="region" aria-label="Teks hasil narasi"></article><p id="narrationMetrics" class="hint" aria-live="off">Belum ada narasi.</p>
 </section>
 <p><small>API key pribadi disimpan sementara di sesi browser dan dikirim langsung ke backend melalui HTTPS saat diperlukan. Key tidak disimpan permanen di server atau repository. Pengguna bertanggung jawab atas biaya provider dari key miliknya.</small></p>
 </main></div>
@@ -166,20 +149,15 @@ const assertUploadFitsVercel=(files,label="File")=>{const total=files.reduce((su
 const $=id=>document.getElementById(id);
 const musicAudio=$("chapterAudio"),musicSeek=$("musicSeek");
 const formatMusicTime=value=>{if(!Number.isFinite(value)||value<0)return "0:00";const m=Math.floor(value/60),s=Math.floor(value%60);return m+":"+String(s).padStart(2,"0")};
-function updateMusicPlayer(){
- const duration=musicAudio.duration||0,current=musicAudio.currentTime||0;
- $("musicCurrent").textContent=formatMusicTime(current);$("musicDuration").textContent=formatMusicTime(duration);
- musicSeek.value=duration?Math.round(current/duration*1000):0;
- $("musicPlay").textContent=musicAudio.paused?"▶":"Ⅱ";
- $("musicPlay").setAttribute("aria-label",musicAudio.paused?"Putar audio":"Jeda audio");
- $("musicPlay").disabled=!musicAudio.src;
- $("musicState").textContent=!musicAudio.src?"Menunggu audio":musicAudio.ended?"Selesai":musicAudio.paused?"Dijeda":"Sedang diputar";
-}
-["loadedmetadata","timeupdate","play","pause","ended"].forEach(event=>musicAudio.addEventListener(event,updateMusicPlayer));
-$("musicPlay").addEventListener("click",()=>{if(!musicAudio.src)return;if(musicAudio.paused)musicAudio.play().catch(()=>{$("musicState").textContent="Gagal memutar audio"});else musicAudio.pause()});
-$("musicBack").addEventListener("click",()=>{musicAudio.currentTime=Math.max(0,(musicAudio.currentTime||0)-15)});
-$("musicForward").addEventListener("click",()=>{musicAudio.currentTime=Math.min(musicAudio.duration||0,(musicAudio.currentTime||0)+15)});
+function updateMusicPlayer(){const d=musicAudio.duration||0,t=musicAudio.currentTime||0,ready=!!musicAudio.src;$("musicCurrent").textContent=formatMusicTime(t);$("musicDuration").textContent=formatMusicTime(d);musicSeek.value=d?Math.round(t/d*1000):0;musicSeek.disabled=!ready;$("musicPlay").disabled=!ready;$("musicPlayIcon").textContent=musicAudio.paused?"▶":"Ⅱ";$("musicPlay").setAttribute("aria-label",musicAudio.paused?"Putar audio":"Jeda audio");$("musicState").textContent=!ready?"Menunggu audio":musicAudio.ended?"Selesai":musicAudio.paused?"Dijeda":"Sedang diputar"}
+["loadedmetadata","timeupdate","play","pause","ended","emptied"].forEach(e=>musicAudio.addEventListener(e,updateMusicPlayer));
+$("musicPlay").addEventListener("click",()=>{if(!musicAudio.src)return;if(musicAudio.paused)musicAudio.play().catch(()=>{$("musicState").textContent="Audio tidak dapat diputar"});else musicAudio.pause()});
+$("musicBack").addEventListener("click",()=>{if(musicAudio.src)musicAudio.currentTime=Math.max(0,musicAudio.currentTime-15)});
+$("musicForward").addEventListener("click",()=>{if(musicAudio.src)musicAudio.currentTime=Math.min(musicAudio.duration||0,musicAudio.currentTime+15)});
 musicSeek.addEventListener("input",()=>{if(musicAudio.duration)musicAudio.currentTime=Number(musicSeek.value)/1000*musicAudio.duration});
+$("musicSpeed").addEventListener("change",()=>{musicAudio.playbackRate=Number($("musicSpeed").value)});
+$("openApiSettings").addEventListener("click",()=>{const d=$("apiSettingsDialog");if(d.showModal)d.showModal();else d.setAttribute("open","")});
+$("apiSettingsDialog").addEventListener("click",e=>{if(e.target===$("apiSettingsDialog"))$("apiSettingsDialog").close()});
 
 let selectedComicFiles=[];
 let comicPreviewUrls=[];
