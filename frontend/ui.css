@@ -149,3 +149,86 @@ body.light-mode .app-brand-logo{filter:drop-shadow(0 1px 1px #17243b12)}
  .app-nav button[aria-current=page]{background:#176fe8}
  .search-feedback{font-size:11px}
 }
+
+
+/* Reference layout: permanent left slidebar on phones, never a bottom tab bar. */
+@media(max-width:640px){
+  :root{--sidebar:104px}
+  html,body{min-width:320px}
+  .app-shell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+  .app-sidebar{
+    position:sticky;inset:0 auto auto 0;width:var(--sidebar);height:100dvh;min-height:100vh;
+    padding:12px 6px 10px;display:flex;flex-direction:column;overflow:hidden;
+    border-right:1px solid #263758;border-top:0;background:#080f20;z-index:40
+  }
+  .app-brand{display:flex;justify-content:center;align-items:center;padding:4px 2px 18px;min-height:58px}
+  .app-brand-logo{width:100%;max-width:82px;height:auto}
+  .app-nav{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;height:auto;overflow:visible}
+  .app-nav button{
+    flex:0 0 auto;width:100%;min-width:0;min-height:37px;padding:7px 5px;
+    display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;
+    border-radius:9px;font-size:9px;line-height:1.15;white-space:normal;text-align:left
+  }
+  .nav-icon{flex:0 0 16px;width:16px;font-size:14px;text-align:center}
+  .app-nav button span:last-child{min-width:0;overflow-wrap:anywhere}
+  .sidebar-bottom{display:block;margin-top:auto;padding:8px 2px 2px;font-size:9px}
+  .theme-switch{justify-content:center;gap:5px;margin-bottom:8px;font-size:14px}
+  .theme-switch input{width:28px;min-height:18px}
+  .workspace{min-width:0;padding:0 9px 22px}
+  .topbar{height:54px;margin:0 -9px 10px;padding:0 8px;gap:5px}
+  .topbar-search{width:auto;min-width:0;flex:1}
+  .topbar-search input{height:36px;min-height:36px;padding:8px 7px 8px 29px;font-size:10px}
+  .search-symbol{left:9px;top:7px;font-size:15px}
+  .topbar-icon{display:none}
+  .avatar{width:27px;height:27px;font-size:13px;flex:0 0 27px}
+  .page-heading{font-size:20px}
+  .hero-panel{min-height:184px;margin-bottom:9px;padding:16px 12px;border-radius:12px}
+  .hero-copy{max-width:74%}
+  .hero-copy h1{font-size:clamp(17px,5vw,23px);line-height:1.12;margin-bottom:8px}
+  .hero-copy p{font-size:10px;line-height:1.45;margin-bottom:9px}
+  .hero-copy button{padding:8px 10px;font-size:10px;min-height:34px}
+  .hero-art{right:-5%;bottom:-4px;width:32%;font-size:clamp(60px,19vw,100px)}
+  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+  .stat-card{min-width:0;min-height:76px;padding:7px 2px;border-radius:9px}
+  .stat-icon{font-size:17px;line-height:1.1}
+  .stat-value{font-size:14px;line-height:1.2}
+  .stat-label{font-size:8px;line-height:1.2;overflow-wrap:anywhere}
+  .dashboard-columns{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dashboard-card{padding:10px;border-radius:11px}
+  .dashboard-card h2{font-size:12px}
+  .section-intro,.activity-item{font-size:10px}
+  #main-content .card{padding:11px;margin-bottom:9px;border-radius:11px}
+  #main-content .card h2{font-size:15px}
+  #main-content .hint,#main-content small{font-size:10px}
+  #main-content label{font-size:11px}
+  #main-content input,#main-content textarea,#main-content select{font-size:12px;padding:8px;min-height:38px}
+  #main-content button,#main-content .library-import{font-size:10px;padding:7px 8px;min-height:35px}
+  #main-content .row{grid-template-columns:minmax(0,1fr);gap:5px}
+  #main-content .output{font-size:15px}
+  .library-series,.library-arc{padding:9px;margin:6px 0}
+  .library-arc{margin-left:5px}
+  .library-volume{margin:8px 0 8px 7px;padding:8px}
+  .library-chapter{margin-left:5px;gap:4px}
+  .comic-page{grid-template-columns:48px minmax(0,1fr);gap:7px;padding:7px}
+  .comic-page img{width:48px;height:66px}
+  .comic-page-actions{grid-column:1/-1;justify-content:flex-start}
+  .accessibility-tools{gap:5px}
+}
+@media(max-width:380px){
+  :root{--sidebar:92px}
+  .app-sidebar{padding-left:4px;padding-right:4px}
+  .app-nav button{gap:4px;font-size:8px;padding-left:3px;padding-right:3px}
+  .nav-icon{flex-basis:14px;width:14px;font-size:13px}
+  .hero-panel{min-height:170px}
+  .hero-copy h1{font-size:17px}
+  .hero-copy p{font-size:9px}
+  .stats-grid{gap:3px}
+  .stat-card{min-height:70px}
+  .stat-label{font-size:7px}
+}
+/* Keep the left navigation reachable on narrow screens while content scrolls independently. */
+@media(max-width:640px){
+  .app-sidebar{align-self:start}
+  .workspace{grid-column:2}
+  .app-shell{align-items:start}
+}
