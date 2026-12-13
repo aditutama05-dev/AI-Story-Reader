@@ -30,7 +30,7 @@ jobs:
       - name: Check out review preview
         uses: actions/checkout@v4
         with:
-          ref: ui/novelith-workspace-redesign
+          ref: ui/reference-sidebar-mobile
           path: preview-source
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
