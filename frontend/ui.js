@@ -31,11 +31,11 @@
   hero.innerHTML='<div class="hero-copy"><h1>Selamat Datang di<br>Novelith AI</h1><p>Ubah novel, manga, dan komik menjadi pengalaman membaca dan mendengar yang lebih seru.</p><button type="button" id="heroImport">⇩ &nbsp; Impor Cerita &nbsp; ›</button></div><div class="hero-art" aria-hidden="true">✧</div>';
   home.append(hero);
   const stats=document.createElement("div");stats.className="stats-grid";
-  stats.innerHTML='<div class="stat-card"><span class="stat-icon">📖</span><span class="stat-value" id="statStories">0</span><span class="stat-label">Total Cerita</span></div><div class="stat-card"><span class="stat-icon">🔖</span><span class="stat-value" id="statChapters">0</span><span class="stat-label">Chapter</span></div><div class="stat-card"><span class="stat-icon">🎧</span><span class="stat-value" id="statAudio">0</span><span class="stat-label">Audio</span></div><div class="stat-card"><span class="stat-icon">⭐</span><span class="stat-value">0</span><span class="stat-label">Favorit</span></div>';
+  stats.innerHTML='<div class="stat-card"><span class="stat-icon">📖</span><span class="stat-value" id="statStories">0</span><span class="stat-label">Seri</span></div><div class="stat-card"><span class="stat-icon">🔖</span><span class="stat-value" id="statChapters">0</span><span class="stat-label">Chapter</span></div><div class="stat-card"><span class="stat-icon">🎧</span><span class="stat-value" id="statAudio">0</span><span class="stat-label">Narasi Tersimpan</span></div><div class="stat-card"><span class="stat-icon">▦</span><span class="stat-value" id="statArcs">0</span><span class="stat-label">Arc</span></div>';
   home.append(stats);
   const columns=document.createElement("div");columns.className="dashboard-columns";
-  const recent=document.createElement("section");recent.className="dashboard-card";recent.innerHTML='<h2>◷ &nbsp; Terakhir Dibaca</h2><div class="recent-book"><div class="cover-placeholder">📘</div><div class="recent-meta"><strong id="recentTitle">Belum ada chapter dibuka</strong><small id="recentSubtitle">Cerita terakhir akan muncul di sini.</small><div class="progress-track"><div class="progress-fill"></div></div><small>68%</small></div></div>';
-  const activity=document.createElement("section");activity.className="dashboard-card";activity.innerHTML='<h2>Aktivitas Terbaru</h2><div class="activity-list"><div class="activity-item"><span class="activity-badge">＋</span><span>Impor cerita baru<br><small>Aktivitas akan ditampilkan di sini</small></span></div><div class="activity-item"><span class="activity-badge">♫</span><span>Narasi dan audio<br><small>Siapkan chapter untuk mulai</small></span></div><div class="activity-item"><span class="activity-badge">✓</span><span>Perpustakaan lokal<br><small>Data tersimpan di perangkat</small></span></div></div>';
+  const recent=document.createElement("section");recent.className="dashboard-card";recent.innerHTML='<h2>◷ &nbsp; Mulai Membaca</h2><p class="section-intro">Buka cerita dari perpustakaan untuk melanjutkan membaca. Progres akan ditampilkan setelah data progres tersedia.</p><button type="button" class="secondary" id="openLibraryFromHome">Buka Perpustakaan ›</button>';
+  const activity=document.createElement("section");activity.className="dashboard-card";activity.innerHTML='<h2>Data Perpustakaan</h2><p class="section-intro">Cerita dan chapter disimpan secara lokal di perangkat ini melalui IndexedDB.</p><button type="button" class="secondary" id="openImportFromHome">Impor Cerita ›</button>';
   columns.append(recent,activity);home.append(columns);
   const navItems=[["home","⌂","Beranda"],["library","▦","Perpustakaan"],["import","⇧","Impor"],["ocr","▧","OCR"],["reading","♫","Narasi"],["tts","♫","TTS"],["settings","⚙","Pengaturan"]];
   const views={home,library,import:importing,ocr,reading,settings};
@@ -57,13 +57,18 @@
   root.append(pageRoot);
   workspace.append(topbar,root);shell.append(sidebar,workspace);document.body.insertBefore(shell,document.body.firstChild);
   document.getElementById("heroImport").addEventListener("click",()=>activate("import"));
+  document.getElementById("openLibraryFromHome")?.addEventListener("click",()=>activate("library"));
+  document.getElementById("openImportFromHome")?.addEventListener("click",()=>activate("import"));
   const search=document.getElementById("globalSearch");
   search.addEventListener("input",()=>{
    const q=search.value.trim().toLocaleLowerCase("id");
    if(q){activate("library");const tree=document.getElementById("libraryTree");if(tree){tree.querySelectorAll(".library-series,.library-arc,.library-volume,.library-chapter").forEach(node=>{node.hidden=!node.textContent.toLocaleLowerCase("id").includes(q)})}}
    else{document.querySelectorAll("#libraryTree [hidden]").forEach(node=>node.hidden=false)}
   });
-  document.getElementById("themeSwitch").addEventListener("change",event=>document.body.classList.toggle("light-mode",!event.target.checked));
+  const themeSwitch=document.getElementById("themeSwitch");
+  let savedTheme="dark";try{savedTheme=localStorage.getItem("novelith-theme")||"dark"}catch(error){}
+  themeSwitch.checked=savedTheme!=="light";document.body.classList.toggle("light-mode",savedTheme==="light");
+  themeSwitch.addEventListener("change",event=>{const theme=event.target.checked?"dark":"light";document.body.classList.toggle("light-mode",theme==="light");try{localStorage.setItem("novelith-theme",theme)}catch(error){}});
   document.querySelectorAll("#result-heading").forEach(node=>{const mp3=node.querySelector("#mp3-heading");if(mp3)mp3.id="mp3-heading"});
   const ttsButton=nav.querySelector('[data-view="tts"]');
   ttsButton.addEventListener("click",()=>{activate("reading");document.getElementById("mp3-heading")?.scrollIntoView({behavior:"smooth",block:"start"})});
@@ -82,13 +87,16 @@
    const tree=document.getElementById("libraryTree");if(!tree)return;
    const series=tree.querySelectorAll(".library-series");
    const chapters=tree.querySelectorAll(".library-chapter");
+   const arcs=tree.querySelectorAll(".library-arc");
+   const savedNarrations=tree.querySelectorAll(".library-chapter button:disabled");
    document.getElementById("statStories").textContent=String(series.length);
    document.getElementById("statChapters").textContent=String(chapters.length);
-   document.getElementById("statAudio").textContent=String(document.querySelectorAll("#libraryTree button:not(:disabled)").length);
+   document.getElementById("statAudio").textContent=String(Array.from(tree.querySelectorAll(".library-chapter")).filter(row=>Array.from(row.querySelectorAll("button")).some(button=>button.textContent==="Buka narasi"&&!button.disabled)).length);
+   document.getElementById("statArcs").textContent=String(arcs.length);
   };
   const observer=new MutationObserver(updateStats);observer.observe(document.getElementById("libraryTree"),{childList:true,subtree:true});
   updateStats();
-  const title=document.getElementById("title");title?.addEventListener("input",()=>{document.getElementById("recentTitle").textContent=title.value||"Chapter tanpa judul"});
+  const title=document.getElementById("title");
   document.getElementById("go")?.addEventListener("click",()=>{activate("reading")});
   document.getElementById("importUrl")?.addEventListener("click",()=>activate("import"));
   document.getElementById("importFile")?.addEventListener("click",()=>activate("import"));
