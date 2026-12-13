@@ -372,3 +372,75 @@ section:has(#comic-heading),#continuationUrls,
  .music-controls .music-play{width:50px;height:50px}
  .music-bottom{font-size:11px}
 }
+
+/* Focused two-action mobile reader. */
+.app-shell{display:block!important;min-height:100vh!important;background:#080e1c!important}
+.app-sidebar{display:none!important}
+#main-content{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:clamp(16px,4vw,42px)!important}
+.reader-top-actions{display:flex;justify-content:flex-end;margin:0 0 14px}
+.settings-trigger{width:46px;height:46px;min-height:46px;padding:0;border:1px solid #2d4569;border-radius:14px;background:#14233b;color:#cfe4ff;font-size:22px;box-shadow:0 6px 20px #0003}
+.settings-dialog{width:min(560px,calc(100% - 28px));max-height:88dvh;overflow:auto;padding:0;border:1px solid #35527d;border-radius:22px;background:#101d32;color:#edf4ff;box-shadow:0 28px 90px #000b}
+.settings-dialog::backdrop{background:#020817c9;backdrop-filter:blur(6px)}
+.settings-card{padding:clamp(18px,4vw,28px)}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-eyebrow,.player-eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:#70b5ff}
+.settings-heading h2{margin:5px 0;font-size:23px}
+.settings-close{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#203553;color:#fff;font-size:25px}
+.settings-description,.settings-security{font-size:13px;line-height:1.6;color:#9fb3d0}
+.settings-dialog label{margin:14px 0 7px}
+.settings-dialog .library-actions{display:flex;gap:8px;flex-wrap:wrap}
+.settings-dialog .library-actions button{flex:1}
+.settings-dialog .hint,.settings-dialog ul{font-size:12px;line-height:1.55}
+.settings-dialog ul{padding-left:20px}
+.settings-footer{display:flex;justify-content:flex-end;margin-top:18px}
+#main-content section[aria-labelledby="import-heading"] h2:before,
+#main-content section[aria-labelledby="editor-heading"] h2:before,
+#main-content section[aria-labelledby="result-heading"] h2:before{content:none!important;display:none!important}
+#main-content section[aria-labelledby="editor-heading"]{display:none!important}
+#main-content section[aria-labelledby="import-heading"]{padding:clamp(18px,4vw,30px)!important;border-radius:20px!important;background:#101d32!important}
+#main-content section[aria-labelledby="import-heading"] h2{font-size:20px!important}
+#main-content section[aria-labelledby="import-heading"] .row{grid-template-columns:minmax(0,1fr) auto!important;gap:10px}
+#main-content #url{min-width:0;min-height:58px}
+#main-content #importUrl{min-width:88px;min-height:58px;margin:0}
+#main-content #readerStatus{font-size:13px}
+#main-content #audio-panel{padding:clamp(18px,4vw,28px)!important;border-radius:20px!important;background:#101d32!important}
+.player-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.player-heading h2{margin:5px 0 0;font-size:21px}
+.player-live{font-size:11px;color:#8da9ca}
+#main-content #audio-panel>.music-player{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px 20px;padding:20px;border:1px solid #2a4267;border-radius:20px;background:linear-gradient(145deg,#172b4a,#0b1629 78%);box-shadow:0 18px 48px #0005}
+.music-art{grid-row:1/4;position:relative;display:grid;place-items:center;overflow:hidden;min-height:112px;border-radius:17px;background:radial-gradient(circle at 25% 20%,#62b5ff,#2465c4 43%,#111e3c 100%)}
+.music-art span{font-size:52px;color:white;text-shadow:0 4px 18px #001b4f}
+.music-art i,.music-art b{position:absolute;width:130px;height:130px;border:1px solid #ffffff2c;border-radius:50%;transform:translate(26px,34px)}
+.music-art b{width:88px;height:88px;transform:translate(-32px,-34px)}
+.music-meta{display:flex;flex-direction:column;gap:5px;min-width:0;align-self:center}
+.music-kicker{font-size:9px;letter-spacing:.18em;color:#83bdff;font-weight:800}
+.music-meta strong{font-size:17px;line-height:1.35;color:#f5f8ff;overflow-wrap:anywhere}
+.music-meta small{font-size:12px;color:#9db2d0}
+.music-progress{grid-column:1/-1;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:10px;align-items:center;color:#a9bddb;font-size:11px}
+.music-progress input{width:100%;height:24px;min-height:24px;padding:0;accent-color:#54a2ff;background:transparent;border:0}
+.music-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:26px}
+.music-controls button{display:grid;place-items:center;margin:0;padding:0;width:46px;height:46px;min-height:46px;border:0;background:transparent;color:#b9cce7;font-size:21px}
+.music-controls .music-play{width:62px;height:62px;min-height:62px;border-radius:50%;background:linear-gradient(145deg,#4aa0ff,#1769d5);color:white;font-size:24px;box-shadow:0 8px 26px #1475ee66}
+.player-options{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #ffffff16}
+.speed-control{display:flex!important;align-items:center;gap:10px;margin:0!important;color:#9fb4d2;font-size:12px}
+.speed-control select{width:auto;min-width:84px;min-height:38px;margin:0;padding:7px 10px;border-radius:10px;background:#0b192d;border-color:#304b71;font-size:12px}
+.download-audio{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border-radius:12px;background:#13835f;color:#fff;text-decoration:none;font-weight:750;font-size:13px}
+.download-audio[hidden]{display:none!important}
+.player-compat{display:none!important}
+#main-content #audio-panel .output:empty{display:none}
+@media(max-width:640px){
+ #main-content{padding:16px 13px 32px!important}
+ #main-content section[aria-labelledby="import-heading"],#main-content #audio-panel{padding:17px!important;border-radius:17px!important}
+ #main-content section[aria-labelledby="import-heading"] h2{font-size:18px!important}
+ #main-content section[aria-labelledby="import-heading"] .row{grid-template-columns:minmax(0,1fr) 76px!important;gap:8px}
+ #main-content #url{font-size:14px}
+ #main-content #importUrl{width:76px;min-width:76px;padding:8px}
+ #main-content #audio-panel>.music-player{grid-template-columns:78px minmax(0,1fr);gap:13px;padding:14px;border-radius:17px}
+ .music-art{min-height:88px}
+ .music-art span{font-size:42px}
+ .music-meta strong{font-size:15px}
+ .music-controls{gap:22px}
+ .music-controls .music-play{width:58px;height:58px;min-height:58px}
+ .player-options{gap:8px}
+ .download-audio{font-size:12px;padding:8px 11px}
+}
