@@ -186,7 +186,43 @@ async function saveChapter(title,narration,originalSource){
  status.textContent="Sumber asli dan narasi disimpan terpisah di perpustakaan.";
 }
 function exportLibrary(){const blob=new Blob([JSON.stringify({format:"ai-story-reader-library",version:1,exportedAt:new Date().toISOString(),series:read()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-story-reader-library.json";a.click();URL.revokeObjectURL(url);status.textContent="Cadangan perpustakaan diunduh."}
-async function importLibrary(file){if(!file)return;try{const data=JSON.parse(await file.text()),items=Array.isArray(data)?data:data.series;if(!Array.isArray(items))throw new Error("Format cadangan tidak dikenali.");const current=read(),merged=[...current,...items.filter(item=>item&&item.id&&!current.some(old=>old.id===item.id))];await persist(merged);status.textContent="Cadangan berhasil digabung ke perpustakaan."}catch(error){status.textContent="Impor cadangan gagal: "+error.message}}
+function mergeById(currentItems,backupItems,childKey){
+ const result=Array.isArray(currentItems)?currentItems.map(item=>({...item})): [];
+ const positions=new Map(result.filter(item=>item&&item.id).map((item,index)=>[item.id,index]));
+ for(const incoming of backupItems){
+  if(!incoming||typeof incoming!=="object"||typeof incoming.id!=="string"||!incoming.id)continue;
+  const index=positions.get(incoming.id);
+  if(index===undefined){
+   result.push(incoming);
+   positions.set(incoming.id,result.length-1);
+   continue;
+  }
+  const existing=result[index];
+  const merged={...incoming,...existing};
+  if(childKey){
+   merged[childKey]=mergeById(existing[childKey],incoming[childKey],childKey==="arcs"?"volumes":childKey==="volumes"?"chapters":null);
+  }
+  result[index]=merged;
+ }
+ return result;
+}
+async function importLibrary(file){
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  const items=Array.isArray(data)?data:data.series;
+  if(!Array.isArray(items))throw new Error("Format cadangan tidak dikenali.");
+  if(items.length>10000)throw new Error("Cadangan berisi terlalu banyak seri.");
+  const merged=mergeById(read(),items,"arcs");
+  await persist(merged);
+  status.textContent="Cadangan berhasil digabung. Seri dan bagian yang sudah ada dipertahankan; bagian baru ditambahkan.";
+ }catch(error){
+  status.textContent="Impor cadangan gagal: "+error.message;
+ }finally{
+  const input=$("importLibrary");
+  if(input)input.value="";
+ }
+}
 $("addSeries").addEventListener("click",()=>safe(addSeries));
 $("exportLibrary").addEventListener("click",exportLibrary);
 $("importLibrary").addEventListener("change",event=>safe(()=>importLibrary(event.target.files[0])));
