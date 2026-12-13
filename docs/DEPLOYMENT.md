@@ -20,7 +20,7 @@ Verified public URLs from the successful GitHub Pages deployment environment:
 
 The repository was renamed to `Novelith-AI`. The latest successful Pages deployment now reports `https://aditutama05-dev.github.io/Novelith-AI/` as its environment URL; the preview is published below `/preview/`.
 
-The production deployment for commit `b01ec58d8b522fa9a6c57f4d133faf0badf9b2fa` succeeded in Actions run `49064606268`. Its log reported the production Pages environment URL above. The same run checked out the preview branch at the exact same commit, assembled `/preview/`, uploaded the combined Pages artifact, and reported deployment success.
+The latest production deployment for commit `0668a1c14db7c3de96bd98ed37de3a18d07f4ac1` succeeded in Actions run `49064745022`. Its log reported the production Pages environment URL above. The same run checked out both `main` and `ui/novelith-workspace-redesign` at that exact commit, assembled `/preview/`, uploaded the combined Pages artifact, and reported deployment success.
 
 ## API connection
 
