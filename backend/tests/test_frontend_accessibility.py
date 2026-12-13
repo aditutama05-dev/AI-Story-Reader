@@ -159,6 +159,10 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn('window.currentLibraryChapterId=chapter.id;await window.restoreStoryNarration?.(chapter.title,chapter.narration,chapter.id)', library)
         self.assertIn('activeReadingId', HTML)
 
+    def test_tts_navigation_restores_audio_view_after_reload(self):
+        ui = (FRONTEND.parent / "ui.js").read_text(encoding="utf-8")
+        self.assertIn('activate(initial==="tts"?"tts":views[initial]?"home");', ui)
+
     def test_browser_tts_highlights_current_word_when_boundary_events_exist(self):
         self.assertIn("data-word-start", HTML)
         self.assertIn('utterance.onboundary=event=>', HTML)
