@@ -5,9 +5,37 @@ import unittest
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
 HTML = FRONTEND.read_text(encoding="utf-8")
+UI_CSS = (FRONTEND.parent / "ui.css").read_text(encoding="utf-8")
+PRODUCT_SCOPE = (FRONTEND.parent.parent / "docs" / "PRODUCT_SCOPE.md").read_text(encoding="utf-8")
 
 
 class FrontendAccessibilityTests(unittest.TestCase):
+    def test_primary_product_flow_is_source_to_narration_to_downloadable_audio(self):
+        self.assertIn('<div class="app-shell">', HTML)
+        self.assertIn('<aside class="app-sidebar"', HTML)
+        self.assertIn('href="#import-heading"', HTML)
+        self.assertIn('href="#editor-heading"', HTML)
+        self.assertIn('href="#result-heading"', HTML)
+        self.assertIn('id="importUrl"', HTML)
+        self.assertIn('id="importFile"', HTML)
+        self.assertIn('id="go"', HTML)
+        self.assertIn('id="generateMp3"', HTML)
+        self.assertIn('id="chapterAudio"', HTML)
+        self.assertIn('id="downloadMp3"', HTML)
+        self.assertIn("chapter url", PRODUCT_SCOPE.lower())
+        self.assertIn("download the complete mp3", PRODUCT_SCOPE.lower())
+
+    def test_mobile_navigation_is_a_left_sidebar_not_a_bottom_bar(self):
+        self.assertIn(".app-shell{grid-template-columns:60px minmax(0,1fr)}", UI_CSS)
+        self.assertIn(".app-sidebar{height:100dvh", UI_CSS)
+        self.assertIn(".app-nav a{justify-content:center", UI_CSS)
+        self.assertGreater(UI_CSS.rfind(".app-sidebar{height:100dvh"), UI_CSS.rfind(".app-sidebar{position:fixed;top:auto;bottom:0"))
+
+    def test_secondary_tools_do_not_dominate_primary_interface(self):
+        self.assertIn("#library-section", UI_CSS)
+        self.assertIn("section:has(#accessibility-heading)", UI_CSS)
+        self.assertIn("section:has(#comic-heading)", UI_CSS)
+
     def test_document_language_and_skip_navigation(self):
         self.assertIn('<html lang="id">', HTML)
         self.assertIn('href="#main-content"', HTML)
