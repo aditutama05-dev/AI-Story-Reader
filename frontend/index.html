@@ -144,7 +144,7 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 <script>
 const API_BASE=(window.AI_STORY_READER_API_BASE||"").replace(/\/+$/,"");
 const apiUrl=path=>`${API_BASE}${path}`;
-const apiFetch=(path,options={})=>{const headers=new Headers(options.headers||{});const token=sessionStorage.getItem("ai-story-reader-access-token")||"";const personalKey=sessionStorage.getItem("novelith-ai-provider-key")||"";if(token)headers.set("Authorization","Bearer "+token);if(personalKey&&["/api/narrate","/api/continuity/extract","/api/continuity/check","/api/import/comic","/api/import/pdf-ocr"].includes(path))headers.set("X-Provider-API-Key",personalKey);return fetch(apiUrl(path),{...options,headers})};
+const apiFetch=(path,options={})=>{const headers=new Headers(options.headers||{});const token=sessionStorage.getItem("ai-story-reader-access-token")||"";const personalKey=sessionStorage.getItem("novelith-ai-provider-key")||"";if(token)headers.set("Authorization","Bearer "+token);if(personalKey&&["/api/narrate","/api/continuity/extract","/api/continuity/check","/api/import/comic","/api/import/pdf-ocr","/api/audio"].includes(path))headers.set("X-Provider-API-Key",personalKey);return fetch(apiUrl(path),{...options,headers})};
 const VERCEL_SAFE_UPLOAD_BYTES=4*1024*1024; // Leave room below Vercel's 4.5 MB function body ceiling.
 const assertUploadFitsVercel=(files,label="File")=>{const total=files.reduce((sum,file)=>sum+file.size,0);if(total>VERCEL_SAFE_UPLOAD_BYTES)throw new Error(label+" melebihi batas aman unggah 4 MB untuk backend Vercel. Pecah file/arsip menjadi bagian lebih kecil; dukungan unggah langsung ke penyimpanan sedang direncanakan.")};
 const $=id=>document.getElementById(id);
