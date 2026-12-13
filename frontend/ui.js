@@ -51,7 +51,17 @@
   const status=sections.editor.querySelector("#status");
   const statusCard=document.createElement("div");statusCard.className="dashboard-card";statusCard.style.marginTop="14px";
   const statusTitle=document.createElement("h2");statusTitle.textContent="Status layanan";statusCard.append(statusTitle);
-  const apiStatus=document.getElementById("apiConnectionStatus");if(apiStatus)statusCard.append(apiStatus.cloneNode(true));
+  const apiStatus=document.getElementById("apiConnectionStatus");
+  if(apiStatus){
+   const statusMirror=apiStatus.cloneNode(true);
+   statusMirror.removeAttribute("id");
+   statusMirror.setAttribute("aria-live","off");
+   statusCard.append(statusMirror);
+   new MutationObserver(()=>{
+    statusMirror.textContent=apiStatus.textContent;
+    statusMirror.className=apiStatus.className;
+   }).observe(apiStatus,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["class"]});
+  }
   home.append(statusCard);
   root.replaceChildren();
   root.append(pageRoot);
