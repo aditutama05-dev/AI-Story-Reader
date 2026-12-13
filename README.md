@@ -1,8 +1,10 @@
 # Novelith AI
 
-> **Buka aplikasi:** [Novelith AI — Website](https://aditutama05-dev.github.io/AI-Story-Reader/)
+> **Website produksi:** [NovelITH AI](https://aditutama05-dev.github.io/AI-Story-Reader/)
 >
-> Website statis diterbitkan melalui GitHub Pages dan API FastAPI sudah dideploy ke Vercel. Endpoint `/api/health` telah dikonfirmasi aktif oleh pemilik deployment pada 2026-11-09. Fitur impor, OCR, narasi AI, dan MP3 kini diarahkan ke API tersebut; uji fungsional tiap fitur masih berlangsung. Halaman README ini adalah dokumentasi proyek, bukan antarmuka aplikasi.
+> **Preview UI:** [Buka preview terpisah](https://aditutama05-dev.github.io/AI-Story-Reader/preview/)
+>
+> Frontend diterbitkan melalui GitHub Pages dan terhubung ke FastAPI di Vercel. GitHub Actions telah memverifikasi deployment Pages serta pemeriksaan live API untuk health, konfigurasi publik, dan CORS. Fitur yang memerlukan provider (impor URL, OCR, AI narration, dan MP3) tetap memerlukan uji fungsional dengan API key provider yang valid. Halaman ini adalah dokumentasi proyek, bukan antarmuka aplikasi.
 
 Novelith AI is a personal **website** for turning novels, light novels, web novels, digital books, manga, manhwa, manhua, and comics into detailed Indonesian narration that can be read and listened to in a browser.
 
@@ -100,7 +102,7 @@ The low-cost hybrid hosting split is:
 
 When the API is deployed separately, set `window.AI_STORY_READER_API_BASE` in `frontend/config.js` to the public API origin. The backend defaults CORS to the GitHub Pages origin; configure `CORS_ORIGINS` in Vercel only if additional trusted origins are needed. The API base URL is public configuration, not a secret.
 
-The static frontend is published through GitHub Pages and configured to call the live Vercel API.using `frontend/config.js`. The health endpoint is verified; functional smoke tests for URL/file import, OCR, AI narration, and MP3 generation remain to be completed.
+The static frontend is published through GitHub Pages and configured to call the live Vercel API using `frontend/config.js`. Automated live smoke tests verify health, public configuration, and CORS. Provider-backed end-to-end flows still require a valid provider key and real sample files.
 
 ## Security and privacy
 
