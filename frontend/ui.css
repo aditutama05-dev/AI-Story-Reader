@@ -116,3 +116,24 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 
 .app-brand{padding:0 8px 24px;justify-content:center}.app-brand-logo{display:block;width:100%;max-width:138px;height:auto;object-fit:contain}.app-brand-mark{display:none}
 @media(max-width:640px){.app-brand{display:none}}
+
+/* Accessible light theme for the existing theme switch */
+body.light-mode{--bg:#eef3fb;--panel:#fff;--panel2:#f5f8fd;--panel3:#e7eef9;--line:#d4deee;--text:#17243b;--muted:#5f6f88;background:#eef3fb;color:#17243b}
+body.light-mode .app-shell{background:#eef3fb}
+body.light-mode .app-sidebar{background:#fff;border-color:#d8e1ef}
+body.light-mode .app-brand{color:#17243b}
+body.light-mode .app-nav button{color:#52627b}
+body.light-mode .app-nav button:hover{background:#edf3fc;color:#15243d}
+body.light-mode .app-nav button[aria-current=page]{color:#fff;background:#1478f8}
+body.light-mode .workspace{color:#17243b}
+body.light-mode .topbar{background:#ffffffed;border-color:#dbe3ef}
+body.light-mode .topbar-search input{background:#f0f4fb;border-color:#d5dfed;color:#17243b}
+body.light-mode .topbar-icon{color:#31415d}
+body.light-mode .stat-card,body.light-mode .dashboard-card,body.light-mode #main-content .card{background:#fff;border-color:#dbe3ef;color:#17243b;box-shadow:0 8px 24px #203b6410}
+body.light-mode .stat-label,body.light-mode .recent-meta small,body.light-mode #main-content .hint,body.light-mode #main-content label{color:#5f6f88}
+body.light-mode #main-content input,body.light-mode #main-content textarea,body.light-mode #main-content select{background:#f8faff;border-color:#cbd7e8;color:#17243b}
+body.light-mode .library-series,body.light-mode .library-arc,body.light-mode .library-volume,body.light-mode .comic-page{background:#f5f8fd;border-color:#d5dfed;color:#17243b}
+body.light-mode .library-arc{background:#edf3fc}
+body.light-mode .activity-item{color:#263854}
+body.light-mode .activity-badge{background:#e4efff;color:#1767c5}
+body.light-mode .app-brand-logo{filter:drop-shadow(0 1px 1px #17243b12)}
