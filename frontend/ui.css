@@ -311,3 +311,8 @@ section:has(#comic-heading),#continuationUrls,
  #main-content section[aria-labelledby="import-heading"],
  #main-content section[aria-labelledby="result-heading"]{padding:16px;margin-bottom:12px}
 }
+
+#main-content section[aria-labelledby="editor-heading"]{display:none!important}
+.app-brand .app-logo{display:block;width:100%;max-width:148px;height:auto;object-fit:contain}
+.app-brand:has(.app-logo:not([hidden])) span{display:none}
+@media(max-width:640px){.app-brand .app-logo{max-width:46px}}
