@@ -59,20 +59,25 @@ function render(){
    const aa=document.createElement("div");aa.className="library-actions";
    const av=document.createElement("button");av.className="secondary";av.textContent="Tambah volume";av.onclick=()=>safe(()=>addVolume(s.id,a.id));
    const ar=document.createElement("button");ar.className="secondary";ar.textContent="Ubah arc";ar.onclick=()=>safe(()=>renameNode(s.id,a.id,"arc"));
-   aa.append(av,ar);arc.append(aa);
+   const am=document.createElement("button");am.className="secondary";am.textContent="Pindahkan arc";am.onclick=()=>safe(()=>moveArc(s.id,a.id));
+   const ad=document.createElement("button");ad.className="secondary";ad.textContent="Hapus arc";ad.onclick=()=>safe(()=>deleteArc(s.id,a.id));
+   aa.append(av,ar,am,ad);arc.append(aa);
    for(const v of a.volumes||[]){
     const vol=document.createElement("div");vol.className="library-volume";
     const vh=document.createElement("strong");vh.textContent="Volume: "+v.title;vol.append(vh);
     const va=document.createElement("div");va.className="library-actions";
     const ch=document.createElement("button");ch.className="secondary";ch.textContent="Tambah chapter";ch.onclick=()=>safe(()=>addChapter(s.id,a.id,v.id));
     const vr=document.createElement("button");vr.className="secondary";vr.textContent="Ubah volume";vr.onclick=()=>safe(()=>renameNode(s.id,v.id,"volume"));
-    va.append(ch,vr);vol.append(va);
+    const vm=document.createElement("button");vm.className="secondary";vm.textContent="Pindahkan volume";vm.onclick=()=>safe(()=>moveVolume(s.id,a.id,v.id));
+    const vd=document.createElement("button");vd.className="secondary";vd.textContent="Hapus volume";vd.onclick=()=>safe(()=>deleteVolume(s.id,a.id,v.id));
+    va.append(ch,vr,vm,vd);vol.append(va);
     for(const chapter of v.chapters||[]){
      const row=document.createElement("div");row.className="library-chapter";
      const open=document.createElement("button");open.className="secondary";open.textContent="Buka "+(chapter.partType||"Chapter")+": "+chapter.title;open.onclick=()=>openChapter(chapter);
      const narration=document.createElement("button");narration.className="secondary";narration.textContent="Buka narasi";narration.disabled=!chapter.narration;narration.onclick=()=>safe(()=>openNarration(chapter));
      const del=document.createElement("button");del.className="secondary";del.textContent="Hapus";del.onclick=()=>safe(()=>deleteChapter(s.id,a.id,v.id,chapter.id));
-     const notes=document.createElement("button");notes.className="secondary";notes.textContent="Catatan kontinuitas";notes.onclick=()=>safe(()=>editNotes(s.id,a.id,v.id,chapter.id));const facts=document.createElement("button");facts.className="secondary";facts.textContent="Fakta terstruktur";facts.onclick=()=>safe(()=>editContinuityFacts(s.id,a.id,v.id,chapter.id));row.append(open,narration,notes,facts,del);vol.append(row);if(chapter.notes){const note=document.createElement("p");note.className="hint";note.textContent="Catatan: "+chapter.notes;vol.append(note)}
+     const notes=document.createElement("button");notes.className="secondary";notes.textContent="Catatan kontinuitas";notes.onclick=()=>safe(()=>editNotes(s.id,a.id,v.id,chapter.id));const facts=document.createElement("button");facts.className="secondary";facts.textContent="Fakta terstruktur";facts.onclick=()=>safe(()=>editContinuityFacts(s.id,a.id,v.id,chapter.id));const move=document.createElement("button");move.className="secondary";move.textContent="Pindahkan chapter";move.onclick=()=>safe(()=>moveChapter(s.id,a.id,v.id,chapter.id));
+     row.append(open,narration,notes,facts,move,del);vol.append(row);if(chapter.notes){const note=document.createElement("p");note.className="hint";note.textContent="Catatan: "+chapter.notes;vol.append(note)}
     }
     arc.append(vol);
    }
@@ -124,6 +129,65 @@ async function storeExtractedFacts(chapterId,facts){
  return updated.flatMap(s=>(s.arcs||[]).flatMap(a=>(a.volumes||[]).flatMap(v=>v.chapters||[]))).find(ch=>ch.id===chapterId)?.continuityFacts||[];
 }
 async function deleteChapter(sid,aid,vid,cid){if(!confirm("Hapus chapter ini?"))return;const all=read().map(s=>s.id!==sid?s:{...s,arcs:s.arcs.map(a=>a.id!==aid?a:{...a,volumes:a.volumes.map(v=>v.id!==vid?v:{...v,chapters:v.chapters.filter(c=>c.id!==cid)})})});await persist(all)}
+async function deleteArc(sid,aid){
+ if(!confirm("Hapus arc beserta seluruh volume dan chapter di dalamnya?"))return;
+ const next=read().map(s=>s.id!==sid?s:{...s,arcs:(s.arcs||[]).filter(a=>a.id!==aid)});
+ await persist(next);
+}
+async function deleteVolume(sid,aid,vid){
+ if(!confirm("Hapus volume beserta seluruh chapter di dalamnya?"))return;
+ const next=read().map(s=>s.id!==sid?s:{...s,arcs:(s.arcs||[]).map(a=>a.id!==aid?a:{...a,volumes:(a.volumes||[]).filter(v=>v.id!==vid)})});
+ await persist(next);
+}
+async function moveArc(sid,aid){
+ const destinations=read().filter(s=>s.id!==sid);
+ if(!destinations.length){status.textContent="Buat seri lain terlebih dahulu untuk memindahkan arc.";return}
+ const choice=ask("Pindahkan arc ke seri nomor:\n"+destinations.map((s,i)=>(i+1)+". "+s.title).join("\n"));
+ if(!choice)return;
+ const target=destinations[Number(choice)-1];if(!target)throw new Error("Nomor seri tujuan tidak valid.");
+ let moving=null;
+ const next=read().map(s=>s.id!==sid?s:{...s,arcs:(s.arcs||[]).filter(a=>{if(a.id===aid){moving=a;return false}return true})});
+ if(!moving)throw new Error("Arc sumber tidak ditemukan.");
+ const destination=next.find(s=>s.id===target.id);destination.arcs=[...(destination.arcs||[]),moving];
+ await persist(next);status.textContent="Arc dan seluruh isinya berhasil dipindahkan.";
+}
+async function moveVolume(sid,aid,vid){
+ const destinations=[];
+ for(const series of read())for(const arc of series.arcs||[])for(const volume of arc.volumes||[]){
+  if(series.id!==sid||arc.id!==aid)destinations.push({seriesId:series.id,arcId:arc.id,label:series.title+" / "+arc.title+" / "+volume.title});
+ }
+ if(!destinations.length){status.textContent="Tidak ada arc tujuan lain. Buat arc atau seri lain terlebih dahulu.";return}
+ const choice=ask("Pindahkan volume ke tujuan nomor:\n"+destinations.map((d,i)=>(i+1)+". "+d.label).join("\n"));
+ if(!choice)return;
+ const target=destinations[Number(choice)-1];if(!target)throw new Error("Nomor tujuan tidak valid.");
+ let moving=null;
+ const next=read().map(s=>({...s,arcs:(s.arcs||[]).map(a=>({...a,volumes:(a.volumes||[]).filter(v=>{if(s.id===sid&&a.id===aid&&v.id===vid){moving=v;return false}return true})}))}));
+ if(!moving)throw new Error("Volume sumber tidak ditemukan.");
+ const destinationSeries=next.find(s=>s.id===target.seriesId);
+ const destinationArc=destinationSeries?.arcs.find(a=>a.id===target.arcId);
+ if(!destinationArc)throw new Error("Arc tujuan tidak ditemukan.");
+ destinationArc.volumes=[...(destinationArc.volumes||[]),moving];
+ await persist(next);status.textContent="Volume dan seluruh chapter berhasil dipindahkan.";
+}
+async function moveChapter(sid,aid,vid,cid){
+ const destinations=[];
+ for(const series of read())for(const arc of series.arcs||[])for(const volume of arc.volumes||[]){
+  if(series.id!==sid||arc.id!==aid||volume.id!==vid)destinations.push({seriesId:series.id,arcId:arc.id,volumeId:volume.id,label:series.title+" / "+arc.title+" / "+volume.title});
+ }
+ if(!destinations.length){status.textContent="Tidak ada volume tujuan lain. Buat volume lain terlebih dahulu.";return}
+ const choice=ask("Pindahkan chapter ke volume nomor:\n"+destinations.map((d,i)=>(i+1)+". "+d.label).join("\n"));
+ if(!choice)return;
+ const target=destinations[Number(choice)-1];if(!target)throw new Error("Nomor tujuan tidak valid.");
+ let moving=null;
+ const next=read().map(s=>({...s,arcs:(s.arcs||[]).map(a=>({...a,volumes:(a.volumes||[]).map(v=>({...v,chapters:(v.chapters||[]).filter(ch=>{if(s.id===sid&&a.id===aid&&v.id===vid&&ch.id===cid){moving=ch;return false}return true})}))}))}));
+ if(!moving)throw new Error("Chapter sumber tidak ditemukan.");
+ const destinationSeries=next.find(s=>s.id===target.seriesId);
+ const destinationArc=destinationSeries?.arcs.find(a=>a.id===target.arcId);
+ const destinationVolume=destinationArc?.volumes.find(v=>v.id===target.volumeId);
+ if(!destinationVolume)throw new Error("Volume tujuan tidak ditemukan.");
+ destinationVolume.chapters=[...(destinationVolume.chapters||[]),moving];
+ await persist(next);status.textContent="Chapter beserta sumber, narasi, catatan, dan progres terkait berhasil dipindahkan.";
+}
 function getPriorContinuityFacts(chapterId){
  let ordered=[],found=false;
  for(const series of read()){
