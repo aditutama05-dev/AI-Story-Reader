@@ -15,12 +15,12 @@
 
 Verified public URLs from the successful GitHub Pages deployment environment:
 
-- Production: `https://aditutama05-dev.github.io/AI-Story-Reader/`
-- UI preview: `https://aditutama05-dev.github.io/AI-Story-Reader/preview/`
+- Production: `https://aditutama05-dev.github.io/Novelith-AI/`
+- UI preview: `https://aditutama05-dev.github.io/Novelith-AI/preview/`
 
-The repository's GitHub name has since been changed to `Novelith-AI`; the Pages deployment environment still reports the existing `AI-Story-Reader` public path. Keep the public URL above unless a later Pages deployment explicitly reports a different environment URL.
+The repository was renamed to `Novelith-AI`. The latest successful Pages deployment now reports `https://aditutama05-dev.github.io/Novelith-AI/` as its environment URL; the preview is published below `/preview/`.
 
-The production deployment for commit `99e7ed96498e58f6e53e77d6e9c8067f90d48f7f` succeeded in Actions run `49064309685`. Its log reported the production Pages environment URL above. The same run assembled the isolated preview directory and successfully published the Pages artifact. The preview source branch was subsequently synchronized to the production commit; the next push-triggered deployment republishes that synchronized preview.
+The production deployment for commit `b01ec58d8b522fa9a6c57f4d133faf0badf9b2fa` succeeded in Actions run `49064606268`. Its log reported the production Pages environment URL above. The same run checked out the preview branch at the exact same commit, assembled `/preview/`, uploaded the combined Pages artifact, and reported deployment success.
 
 ## API connection
 
