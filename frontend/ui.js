@@ -14,7 +14,7 @@
   if(Object.values(sections).some(node=>!node))return;
   const shell=document.createElement("div");shell.className="app-shell";
   const sidebar=document.createElement("aside");sidebar.className="app-sidebar";
-  sidebar.innerHTML='<div class="app-brand"><span class="app-brand-mark">📖</span><span>Novelith AI</span></div><nav class="app-nav" aria-label="Navigasi utama"></nav><div class="sidebar-bottom"><div class="theme-switch"><span>☾</span><input type="checkbox" id="themeSwitch" aria-label="Mode gelap" checked></div><span>v1.0.0</span></div>';
+  sidebar.innerHTML='<div class="app-brand"><img class="app-brand-logo" src="./novelith-logo.svg" alt="NovelITH AI"></div><nav class="app-nav" aria-label="Navigasi utama"></nav><div class="sidebar-bottom"><div class="theme-switch"><span>☾</span><input type="checkbox" id="themeSwitch" aria-label="Mode gelap" checked></div><span>v1.0.0</span></div>';
   const nav=sidebar.querySelector(".app-nav");
   const workspace=document.createElement("div");workspace.className="workspace";
   const topbar=document.createElement("header");topbar.className="topbar";
