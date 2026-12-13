@@ -46,7 +46,17 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 @media(max-width:620px){.comic-page{grid-template-columns:64px minmax(0,1fr)}.comic-page img{width:64px;height:84px}.comic-page-actions{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:620px){.row{grid-template-columns:1fr}main{padding:26px 14px}.card{padding:17px}}
 </style><link rel="stylesheet" href="./ui.css"></head>
-<body><a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1">
+<body><div class="app-shell">
+<aside class="app-sidebar" aria-label="Navigasi utama">
+  <a class="app-brand" href="#main-content" aria-label="Novelith AI — Beranda"><span class="app-brand-mark" aria-hidden="true">N</span><span class="app-brand-name">NOVELITH <span class="brand-ai">AI</span></span></a>
+  <nav class="app-nav" aria-label="Navigasi utama">
+    <a href="#import-heading"><span class="nav-icon" aria-hidden="true">↥</span><span>Impor cerita</span></a>
+    <a href="#editor-heading"><span class="nav-icon" aria-hidden="true">✎</span><span>Narasi</span></a>
+    <a href="#result-heading"><span class="nav-icon" aria-hidden="true">♫</span><span>Pemutar audio</span></a>
+  </nav>
+  <div class="sidebar-bottom">Baca. Dengarkan. Simpan.</div>
+</aside>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1">
 <div class="brand" aria-label="Novelith AI">NOVELITH <span class="brand-ai">AI</span></div>
 <h1>Baca cerita dengan cara baru.</h1>
 <p class="sub">Impor chapter dari URL atau file, lalu ubah menjadi narasi bahasa Indonesia yang kronologis dan menjaga detail cerita. Pemrosesan chapter panjang dilakukan bertahap dengan konteks kesinambungan.</p>
@@ -139,7 +149,7 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 <p id="narrationMetrics" class="hint" aria-live="off">Belum ada narasi.</p>
 </section>
 <p><small>API key pribadi disimpan sementara di sesi browser dan dikirim langsung ke backend melalui HTTPS saat diperlukan. Key tidak disimpan permanen di server atau repository. Pengguna bertanggung jawab atas biaya provider dari key miliknya.</small></p>
-</main>
+</main></div>
 <script src="./config.js"></script>
 <script>
 const API_BASE=(window.AI_STORY_READER_API_BASE||"").replace(/\/+$/,"");
