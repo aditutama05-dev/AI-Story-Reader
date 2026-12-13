@@ -213,6 +213,15 @@ async function importLibrary(file){
   const items=Array.isArray(data)?data:data.series;
   if(!Array.isArray(items))throw new Error("Format cadangan tidak dikenali.");
   if(items.length>10000)throw new Error("Cadangan berisi terlalu banyak seri.");
+  const validate=(list,kind,children)=>{
+   if(!Array.isArray(list))throw new Error("Struktur "+kind+" pada cadangan tidak valid.");
+   for(const [index,item] of list.entries()){
+    if(!item||typeof item!=="object"||typeof item.id!=="string"||!item.id.trim()||typeof item.title!=="string"||!item.title.trim())throw new Error(kind+" nomor "+(index+1)+" tidak memiliki ID atau judul yang valid.");
+    if(children)validate(item[children.key]??[],children.kind,children.children);
+    else if(kind==="chapter"&&typeof item.narration!=="string"&&item.narration!==undefined)throw new Error("Data narasi chapter tidak valid.");
+   }
+  };
+  validate(items,"seri",{key:"arcs",kind:"arc",children:{key:"volumes",kind:"volume",children:{key:"chapters",kind:"chapter"}}});
   const merged=mergeById(read(),items,"arcs");
   await persist(merged);
   status.textContent="Cadangan berhasil digabung. Seri dan bagian yang sudah ada dipertahankan; bagian baru ditambahkan.";
