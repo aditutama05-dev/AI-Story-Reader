@@ -76,6 +76,13 @@
   searchFeedback.setAttribute("role","status");
   searchFeedback.setAttribute("aria-live","polite");
   topbar.insertAdjacentElement("afterend",searchFeedback);
+  search.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&search.value){
+    search.value="";
+    search.dispatchEvent(new Event("input",{bubbles:true}));
+    search.focus();
+   }
+  });
   search.addEventListener("input",()=>{
    const q=search.value.trim().toLocaleLowerCase("id");
    const tree=document.getElementById("libraryTree");
