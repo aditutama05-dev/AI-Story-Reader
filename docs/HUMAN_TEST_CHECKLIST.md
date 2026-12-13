@@ -6,7 +6,7 @@ Do not send API keys, access tokens, private book files, or account credentials 
 
 ## 1. Live website and mobile layout
 - [ ] In the library section, check the browser storage quota display. If offered, request persistent storage and confirm the status message. Remember this is browser quota, not the phone's entire free internal storage.
-- [ ] Open the production website https://aditutama05-dev.github.io/AI-Story-Reader/ on Android Chrome or Brave. Confirm the NovelITH AI interface loads, not a README/Markdown page.\n- [ ] Open the isolated UI preview https://aditutama05-dev.github.io/AI-Story-Reader/preview/ and compare the navigation/layout without changing production data.
+- [ ] Open the production website https://aditutama05-dev.github.io/Novelith-AI/ on Android Chrome or Brave. Confirm the NovelITH AI interface loads, not a README/Markdown page.\n- [ ] Open the isolated UI preview https://aditutama05-dev.github.io/Novelith-AI/preview/ and compare the navigation/layout without changing production data.
 - [ ] Scroll through the full page. Confirm cards, text fields, buttons, and the library fit the phone width without horizontal scrolling or overlapping controls.
 - [ ] Open the same site on a desktop browser and check the two-column areas and long text fields.
 - [ ] Refresh the page and confirm it still loads.
