@@ -444,3 +444,7 @@ section:has(#comic-heading),#continuationUrls,
  .player-options{gap:8px}
  .download-audio{font-size:12px;padding:8px 11px}
 }
+
+.reader-brand{display:flex;align-items:center;min-height:38px;margin:0 0 12px}
+.reader-brand img{display:block;width:auto;max-width:170px;height:36px;object-fit:contain;object-position:left center}
+@media(max-width:640px){.reader-brand img{max-width:142px;height:32px}}
