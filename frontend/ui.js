@@ -88,7 +88,6 @@
    const series=tree.querySelectorAll(".library-series");
    const chapters=tree.querySelectorAll(".library-chapter");
    const arcs=tree.querySelectorAll(".library-arc");
-   const savedNarrations=tree.querySelectorAll(".library-chapter button:disabled");
    document.getElementById("statStories").textContent=String(series.length);
    document.getElementById("statChapters").textContent=String(chapters.length);
    document.getElementById("statAudio").textContent=String(Array.from(tree.querySelectorAll(".library-chapter")).filter(row=>Array.from(row.querySelectorAll("button")).some(button=>button.textContent==="Buka narasi"&&!button.disabled)).length);
