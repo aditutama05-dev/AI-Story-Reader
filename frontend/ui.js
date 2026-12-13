@@ -79,21 +79,54 @@
   search.addEventListener("input",()=>{
    const q=search.value.trim().toLocaleLowerCase("id");
    const tree=document.getElementById("libraryTree");
-   if(q){
-    activate("library");
-    if(tree){
-     const nodes=tree.querySelectorAll(".library-series,.library-arc,.library-volume,.library-chapter");
-     nodes.forEach(node=>{node.hidden=!node.textContent.toLocaleLowerCase("id").includes(q)});
-     const matchingChapters=Array.from(tree.querySelectorAll(".library-chapter")).filter(node=>!node.hidden).length;
-     const matchingSeries=Array.from(tree.querySelectorAll(".library-series")).filter(node=>!node.hidden).length;
-     searchFeedback.textContent=matchingChapters
-      ? matchingChapters+" chapter cocok dalam "+matchingSeries+" seri."
-      : "Tidak ada chapter yang cocok. Periksa ejaan atau hapus kata pencarian.";
-    }
-   }else{
-    document.querySelectorAll("#libraryTree [hidden]").forEach(node=>node.hidden=false);
+   if(!tree)return;
+   if(!q){
+    tree.querySelectorAll("[data-search-hidden]").forEach(node=>{
+     node.hidden=false;
+     node.removeAttribute("data-search-hidden");
+    });
     searchFeedback.textContent="";
+    return;
    }
+   activate("library");
+   let matchedChapters=0;
+   let matchedSeries=0;
+   const setVisible=(node,visible)=>{
+    node.hidden=!visible;
+    if(visible)node.removeAttribute("data-search-hidden");
+    else node.setAttribute("data-search-hidden","true");
+   };
+   tree.querySelectorAll(".library-series").forEach(series=>{
+    const seriesTitle=series.querySelector(":scope > summary")?.textContent.toLocaleLowerCase("id")||"";
+    const seriesMatch=seriesTitle.includes(q);
+    let seriesHasMatch=seriesMatch;
+    series.querySelectorAll(".library-arc").forEach(arc=>{
+     const arcTitle=arc.querySelector(":scope > summary")?.textContent.toLocaleLowerCase("id")||"";
+     const arcMatch=seriesMatch||arcTitle.includes(q);
+     let arcHasMatch=arcMatch;
+     arc.querySelectorAll(".library-volume").forEach(volume=>{
+      const volumeTitle=volume.querySelector(":scope > strong")?.textContent.toLocaleLowerCase("id")||"";
+      const volumeMatch=arcMatch||volumeTitle.includes(q);
+      let volumeHasMatch=volumeMatch;
+      volume.querySelectorAll(".library-chapter").forEach(chapter=>{
+       const chapterMatch=volumeMatch||chapter.textContent.toLocaleLowerCase("id").includes(q);
+       setVisible(chapter,chapterMatch);
+       if(chapterMatch)matchedChapters++;
+       volumeHasMatch=volumeHasMatch||chapterMatch;
+      });
+      setVisible(volume,volumeHasMatch);
+      arcHasMatch=arcHasMatch||volumeHasMatch;
+     });
+     setVisible(arc,arcHasMatch);
+     if(arcHasMatch)arc.open=true;
+     seriesHasMatch=seriesHasMatch||arcHasMatch;
+    });
+    setVisible(series,seriesHasMatch);
+    if(seriesHasMatch){series.open=true;matchedSeries++;}
+   });
+   searchFeedback.textContent=matchedChapters
+    ? matchedChapters+" chapter ditemukan dalam "+matchedSeries+" seri."
+    : "Tidak ada chapter yang cocok. Periksa ejaan atau hapus kata pencarian.";
   });
   const themeSwitch=document.getElementById("themeSwitch");
   let savedTheme="dark";try{savedTheme=localStorage.getItem("novelith-theme")||"dark"}catch(error){}
