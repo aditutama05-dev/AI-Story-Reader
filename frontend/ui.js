@@ -155,6 +155,7 @@
   activate(views[initial]?initial:"home");
   const updateStats=()=>{
    const tree=document.getElementById("libraryTree");if(!tree)return;
+   if(search.value.trim())search.dispatchEvent(new Event("input",{bubbles:true}));
    const series=tree.querySelectorAll(".library-series");
    const chapters=tree.querySelectorAll(".library-chapter");
    const arcs=tree.querySelectorAll(".library-arc");
