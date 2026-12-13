@@ -8,15 +8,19 @@
 
 ## GitHub Pages setup
 
-1. Open the repository Settings.
-2. Open Pages.
-3. Under Build and deployment, select **GitHub Actions** as the source.
-4. Run the **Deploy website to GitHub Pages** workflow manually from Actions.
-5. After a successful deployment, GitHub displays the website URL. For this repository, the expected default URL is `https://aditutama05-dev.github.io/AI-Story-Reader/`.
+1. GitHub Pages uses **GitHub Actions** as its publishing source.
+2. Pushes to `main` run the `Deploy website to GitHub Pages` workflow.
+3. The workflow copies `main/frontend/` to the production root and `ui/novelith-workspace-redesign/frontend/` to `/preview/`.
+4. Both directories are published together as one Pages artifact, so the preview does not replace the production source.
 
-A root `index.html` fallback is included only for legacy branch/root publishing. The Actions workflow uploads `frontend/` as the site root, so the normal Pages URL should open the frontend directly; it should not append `/frontend/` to the public URL.
+Verified public URLs from the successful GitHub Pages deployment environment:
 
-Verified: the `Deploy website to GitHub Pages` workflow successfully published `frontend/` for commit `45af27c5acf1a1e8f132988ce5ec37637d914ea8` on 2026-11-08 (run `42470903901`). Future pushes to `main` trigger the workflow automatically. A later run for commit `bad38b126f8a0b5b6e61d4698b5b744af519ce62` is currently running after the latest documentation and credential-hardening changes. The repository slug remains `AI-Story-Reader` to preserve the existing URL, while the visible product brand is Novelith AI.
+- Production: `https://aditutama05-dev.github.io/AI-Story-Reader/`
+- UI preview: `https://aditutama05-dev.github.io/AI-Story-Reader/preview/`
+
+The repository's GitHub name has since been changed to `Novelith-AI`; the Pages deployment environment still reports the existing `AI-Story-Reader` public path. Keep the public URL above unless a later Pages deployment explicitly reports a different environment URL.
+
+The production deployment for commit `99e7ed96498e58f6e53e77d6e9c8067f90d48f7f` succeeded in Actions run `49064309685`. Its log reported the production Pages environment URL above. The same run assembled the isolated preview directory and successfully published the Pages artifact. The preview source branch was subsequently synchronized to the production commit; the next push-triggered deployment republishes that synchronized preview.
 
 ## API connection
 
