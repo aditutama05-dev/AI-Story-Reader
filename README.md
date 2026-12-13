@@ -1,116 +1,128 @@
 # Novelith AI
 
-> **Website produksi:** [NovelITH AI](https://aditutama05-dev.github.io/Novelith-AI/)
->
-> **Preview UI:** [Buka preview terpisah](https://aditutama05-dev.github.io/Novelith-AI/preview/)
->
-> Frontend diterbitkan melalui GitHub Pages dan terhubung ke FastAPI di Vercel. GitHub Actions telah memverifikasi deployment Pages serta pemeriksaan live API untuk health, konfigurasi publik, dan CORS. Fitur yang memerlukan provider (impor URL, OCR, AI narration, dan MP3) tetap memerlukan uji fungsional dengan API key provider yang valid. Halaman ini adalah dokumentasi proyek, bukan antarmuka aplikasi.
+<p align="center">
+  <img src="frontend/novelith-logo.svg" alt="Novelith AI" width="620">
+</p>
 
-Novelith AI is a focused **novel and light-novel reader**: provide a chapter URL or supported document, review its extracted text, generate a faithful Indonesian narration, listen in the browser, and download the complete MP3. See [the focused product scope](docs/PRODUCT_SCOPE.md).
+<p align="center">
+  <strong>Ubah novel dan light novel menjadi narasi audio berbahasa Indonesia.</strong>
+</p>
 
-The product is a browser website, not a native Android or desktop application.
+<p align="center">
+  <a href="https://aditutama05-dev.github.io/Novelith-AI/">Buka Novelith AI</a> ·
+  <a href="https://aditutama05-dev.github.io/Novelith-AI/preview/">Buka Preview</a> ·
+  <a href="https://github.com/aditutama05-dev/Novelith-AI">Repository</a>
+</p>
 
-## Product requirements and project documents
+Novelith AI adalah pembaca novel berbasis web. Masukkan tautan chapter atau unggah dokumen, periksa teks hasil ekstraksi, buat narasi Bahasa Indonesia, dengarkan, lalu unduh audio MP3.
 
-- [Feature specification](FEATURES.md)
-- [Project context](docs/PROJECT_CONTEXT.md)
-- [Feature roadmap](docs/FEATURE_ROADMAP.md)
-- [Accessibility and screen-access boundaries](docs/SCREEN_ACCESS_LIMITS.md)
-- [URL and file source ingestion](docs/SOURCE_INGESTION.md)
-- [Story data model](docs/STORY_DATA_MODEL.md)
-- [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
-- [Known limitations](docs/KNOWN_LIMITATIONS.md)
-- [Story narration standard — MASTER FORM V2](docs/STORY_NARRATION_STANDARD.md)
-- [Deployment guide](docs/DEPLOYMENT.md)
-- [Human-only acceptance checklist](docs/HUMAN_TEST_CHECKLIST.md)
-- [Changelog](docs/CHANGELOG.md)
+## Cara menggunakan
 
-## Current implementation
+1. Buka [website Novelith AI](https://aditutama05-dev.github.io/Novelith-AI/).
+2. Tempel URL chapter yang dapat diakses publik atau pilih dokumen yang didukung.
+3. Periksa teks hasil impor dan perbaiki jika diperlukan.
+4. Pilih provider AI dan model. Jika server tidak menyediakan key bersama, masukkan API key pribadi melalui bagian **API Key** di sidebar.
+5. Tekan **Buat narasi** dan periksa hasilnya.
+6. Buat MP3, dengarkan melalui pemutar, lalu unduh audio.
 
-### Website frontend
+## Website dan preview
 
-- Responsive HTML/CSS/JavaScript interface.
-- Dark navy and bright-blue visual palette.
-- Accessibility baseline: semantic landmarks, labels, keyboard focus, skip navigation, high contrast, text sizing, reading spacing, reduced motion, and local preference persistence.
-- TalkBack and screen-reader-compatible story text.
-- Optional browser speech synthesis with voice/speed selection and active-paragraph highlighting.
-- Complete-chapter MP3 generation, in-page audio playback, ±15-second seek, and MP3 download.
-- Local chapter restoration, automatic reading-position persistence, bookmark, and resume controls using browser IndexedDB.
-- Chapter URL, supported document upload, and pasted-text input for the primary novel-reading workflow.
-- CBZ/ZIP comic archive upload with natural page ordering, plus structured panel/dialogue/thought/caption/SFX OCR and page/panel/balloon evidence selection.
-- Series → Arc → Volume → Chapter library with separate original-source and narration storage, using IndexedDB plus JSON backup/restore.
-- Configurable public API base URL in `frontend/config.js`. This file may contain a public API origin only; never put API keys or provider secrets in it.
+- **Produksi:** https://aditutama05-dev.github.io/Novelith-AI/
+- **Preview UI:** https://aditutama05-dev.github.io/Novelith-AI/preview/
 
-### Python API backend
+Produksi dibangun dari branch `main`. Preview dibangun dari branch `ui/reference-sidebar-mobile` dan diterbitkan di direktori `/preview/`. Preview adalah lingkungan pemeriksaan antarmuka, bukan backend atau database terpisah. Keduanya saat ini memakai backend API yang sama.
 
-- FastAPI application in `backend/app/main.py`.
-- URL import with generic HTML extraction, source warnings, and explicit multi-page chapter assembly.
-- In-memory per-client rate limits for import and AI/audio endpoints.
-- TXT, Markdown, HTML, text-based PDF, scanned PDF OCR (vision model), DOCX, and EPUB extraction.
-- Multi-image, CBZ/ZIP, and scanned-PDF OCR for JPG/JPEG, PNG, and WEBP page images using a configurable vision-capable provider.
-- Structured comic OCR output preserves model-proposed panel and balloon order, falls back to plain text when JSON is invalid, and remains review-required before narration.
-- Full-chapter MP3 generation using Edge TTS.
-- Context-aware chunked Indonesian narration.
-- Provider configuration for OpenAI, OpenRouter, Gemini, and compatible endpoints through server environment variables.
+## API key dan privasi
 
-## Pilihan penggunaan AI: API key pribadi atau layanan bersama
+- API key pribadi dimasukkan langsung melalui kontrol **API Key** pada website.
+- Key disimpan di `sessionStorage` browser selama sesi, lalu dikirim ke backend melalui HTTPS hanya untuk endpoint provider yang memerlukannya.
+- Key tidak boleh dimasukkan ke source code, `config.js`, README, commit, issue, atau log.
+- Biaya dan kuota mengikuti ketentuan provider yang dipilih. Pengguna bertanggung jawab atas penggunaan key pribadinya.
+- Alternatifnya, pengelola dapat mengatur key bersama sebagai environment secret backend `AI_API_KEY`. Dalam mode ini biaya dan risiko penggunaan ditanggung pengelola.
+- Jangan memasukkan key pada perangkat umum atau membagikannya kepada orang lain.
 
-Pengguna dapat memasukkan API key provider miliknya sendiri. Kunci dikirim melalui header HTTPS ke backend, hanya disimpan di `sessionStorage` browser selama sesi, dan tidak disimpan permanen oleh website. Biaya penggunaan ditagihkan langsung oleh provider kepada pemilik API key. Pengelola juga dapat menyediakan satu key bersama melalui secret backend `AI_API_KEY`; dalam mode itu pengelola menanggung seluruh biaya dan risiko penyalahgunaan. Jangan pernah menaruh key di file frontend atau Git. Backend tetap diperlukan untuk impor URL, OCR, dan pemrosesan AI; GitHub Pages hanya meng-host file website statis. Perpustakaan, progres, dan bookmark tetap tersimpan lokal di IndexedDB perangkat pengguna.
-## Run locally
+Halaman resmi untuk membuat key:
+- [OpenRouter](https://openrouter.ai/keys)
+- [OpenAI API](https://platform.openai.com/api-keys)
+- [Google AI Studio / Gemini](https://aistudio.google.com/app/apikey)
 
-From the repository root:
+## Fitur utama
+
+- Impor chapter melalui URL dan dokumen lokal.
+- Format dokumen: EPUB, PDF berbasis teks, TXT, Markdown, HTML, dan DOCX.
+- Pemeriksaan serta penyuntingan teks sumber sebelum narasi.
+- Narasi Bahasa Indonesia bertahap untuk chapter panjang, dengan konteks antarsegmen.
+- TTS Edge dan pembuatan audio MP3.
+- Pemutar audio browser dan unduhan MP3.
+- Penyimpanan lokal chapter, narasi, bookmark, dan progres menggunakan IndexedDB.
+- Ekspor dan impor cadangan perpustakaan JSON.
+- Antarmuka dark navy, sidebar vertikal, dan layout responsif.
+
+Fitur OCR PDF hasil scan dan OCR manga/komik tersedia sebagai alat tambahan, tetapi memerlukan provider vision dan API key yang mendukungnya.
+
+## Arsitektur
+
+- **Frontend:** HTML, CSS, JavaScript statis di `frontend/`, dipublikasikan melalui GitHub Pages.
+- **Backend:** FastAPI di `backend/app/main.py`, dipublikasikan pada Vercel.
+- **API production:** https://ai-story-reader-beige.vercel.app
+- **Data pengguna:** IndexedDB lokal pada browser. Data tidak otomatis tersinkron antarperangkat.
+- **Konfigurasi frontend:** `frontend/config.js` hanya berisi alamat API publik. Jangan pernah menyimpan rahasia di sana.
+
+## Menjalankan secara lokal
+
+Gunakan Python 3.12 atau versi yang didukung dependensi proyek.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows:
+.venv\\Scripts\\activate
+# macOS/Linux:
+source .venv/bin/activate
+
 pip install -r backend/requirements.txt
 ```
 
-Copy `.env.example` to `.env`, then configure the provider key in the server environment. Do not commit `.env`.
-
-Run:
+Salin `.env.example` menjadi `.env`, atur provider dan key di environment backend, lalu jalankan dari root repository:
 
 ```bash
 uvicorn backend.app.main:app --reload --env-file .env
 ```
 
-Open the local address shown by Uvicorn (normally `http://127.0.0.1:8000`).
+Frontend lokal dapat dibuka melalui server yang disediakan FastAPI. Jika menjalankan dari direktori `backend/`, gunakan `uvicorn app.main:app --reload`.
 
-If running from inside the `backend/` directory instead, use:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-## Tests
+## Pengujian
 
 ```bash
 cd backend
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions also checks Python tests, frontend JavaScript syntax, and backend compilation.
+GitHub Actions memeriksa pengujian backend, kompilasi Python, sintaks JavaScript, dan deployment Pages. Pengujian menyeluruh yang membutuhkan provider tetap memerlukan API key aktif serta pengujian nyata pada browser/perangkat Android.
 
-## Hosting direction
+## Batasan yang perlu diketahui
 
-The low-cost hybrid hosting split is:
+- Vercel Functions membatasi ukuran request/response. Dokumen atau audio besar memerlukan rancangan object storage/direct upload atau host backend lain.
+- Website yang memerlukan login, CAPTCHA, paywall, atau proteksi akses tidak dapat diimpor dengan melewati kontrol tersebut.
+- URL berbasis JavaScript mungkin tidak bisa diekstrak dengan parser HTML server.
+- OCR dan narasi AI dapat keliru; hasil wajib ditinjau terhadap sumber.
+- IndexedDB bersifat lokal per browser/perangkat. Sinkronisasi lintas perangkat belum tersedia.
+- Ketersediaan provider, model, suara TTS, harga, dan kuota bergantung pada layanan eksternal.
+- Pemutaran dan unduhan MP3 perlu diverifikasi pada perangkat Android yang digunakan.
 
-- Website: GitHub Pages (static files from `frontend/`).
-- API: a separately deployed backend service.
-- A Vercel Python Function deployment is prepared at the repository root using the existing FastAPI application. The free Hobby plan is intended for personal projects and has usage limits; confirm the account's signup/billing prompts before proceeding. Vercel Functions also enforce a 4.5 MB request/response body limit, so large PDF/EPUB/comic uploads need a future direct-to-storage flow or a different backend host.
+## Dokumentasi teknis
 
-When the API is deployed separately, set `window.AI_STORY_READER_API_BASE` in `frontend/config.js` to the public API origin. The backend defaults CORS to the GitHub Pages origin; configure `CORS_ORIGINS` in Vercel only if additional trusted origins are needed. The API base URL is public configuration, not a secret.
+- [Ruang lingkup produk](docs/PRODUCT_SCOPE.md)
+- [Spesifikasi fitur](FEATURES.md)
+- [Arsitektur teknis](docs/TECHNICAL_ARCHITECTURE.md)
+- [Impor URL dan dokumen](docs/SOURCE_INGESTION.md)
+- [Model data cerita](docs/STORY_DATA_MODEL.md)
+- [Standar narasi](docs/STORY_NARRATION_STANDARD.md)
+- [Batasan yang diketahui](docs/KNOWN_LIMITATIONS.md)
+- [Roadmap fitur](docs/FEATURE_ROADMAP.md)
+- [Panduan deployment](docs/DEPLOYMENT.md)
+- [Checklist pengujian manual](docs/HUMAN_TEST_CHECKLIST.md)
+- [Changelog](docs/CHANGELOG.md)
 
-The static frontend is published through GitHub Pages and configured to call the live Vercel API using `frontend/config.js`. Automated live smoke tests verify health, public configuration, and CORS. Provider-backed end-to-end flows still require a valid provider key and real sample files.
+## Keamanan
 
-## Security and privacy
-
-- Never commit API keys, passwords, tokens, private source files, or generated private audio.
-- For visitor-owned provider keys, use the website's session-scoped BYOK flow; for any shared provider key, keep it only in server-side environment variables or platform secrets.
-- URL fetching must reject private/local network destinations and must not bypass login, paywalls, CAPTCHA, or other access controls.
-- Imported story content should not be logged unnecessarily.
-
-## Current limitations
-
-The repository is an active implementation, not yet a finished public service. See [Known Limitations](docs/KNOWN_LIMITATIONS.md) and [Feature Roadmap](docs/FEATURE_ROADMAP.md) for what remains.
+Jangan commit API key, token, password, dokumen pribadi, atau file audio privat. Batasi impor URL pada sumber yang memang boleh diakses. Periksa [Known Limitations](docs/KNOWN_LIMITATIONS.md) sebelum menganggap aplikasi siap untuk penggunaan publik berskala besar.
