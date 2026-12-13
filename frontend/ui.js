@@ -75,7 +75,7 @@
   searchFeedback.className="search-feedback";
   searchFeedback.setAttribute("role","status");
   searchFeedback.setAttribute("aria-live","polite");
-  search.insertAdjacentElement("afterend",searchFeedback);
+  topbar.insertAdjacentElement("afterend",searchFeedback);
   search.addEventListener("input",()=>{
    const q=search.value.trim().toLocaleLowerCase("id");
    const tree=document.getElementById("libraryTree");
