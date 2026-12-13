@@ -246,3 +246,5 @@ body.light-mode .app-brand-logo{filter:drop-shadow(0 1px 1px #17243b12)}
  .app-nav .nav-icon{font-size:21px;width:auto}
  #main-content{padding:22px 12px 34px}
 }
+
+section:has(#accessibility-heading),section:has(#comic-heading){display:none!important}
