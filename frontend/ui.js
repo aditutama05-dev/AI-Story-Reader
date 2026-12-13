@@ -70,10 +70,30 @@
   document.getElementById("openLibraryFromHome")?.addEventListener("click",()=>activate("library"));
   document.getElementById("openImportFromHome")?.addEventListener("click",()=>activate("import"));
   const search=document.getElementById("globalSearch");
+  const searchFeedback=document.createElement("p");
+  searchFeedback.id="globalSearchFeedback";
+  searchFeedback.className="search-feedback";
+  searchFeedback.setAttribute("role","status");
+  searchFeedback.setAttribute("aria-live","polite");
+  search.insertAdjacentElement("afterend",searchFeedback);
   search.addEventListener("input",()=>{
    const q=search.value.trim().toLocaleLowerCase("id");
-   if(q){activate("library");const tree=document.getElementById("libraryTree");if(tree){tree.querySelectorAll(".library-series,.library-arc,.library-volume,.library-chapter").forEach(node=>{node.hidden=!node.textContent.toLocaleLowerCase("id").includes(q)})}}
-   else{document.querySelectorAll("#libraryTree [hidden]").forEach(node=>node.hidden=false)}
+   const tree=document.getElementById("libraryTree");
+   if(q){
+    activate("library");
+    if(tree){
+     const nodes=tree.querySelectorAll(".library-series,.library-arc,.library-volume,.library-chapter");
+     nodes.forEach(node=>{node.hidden=!node.textContent.toLocaleLowerCase("id").includes(q)});
+     const matchingChapters=Array.from(tree.querySelectorAll(".library-chapter")).filter(node=>!node.hidden).length;
+     const matchingSeries=Array.from(tree.querySelectorAll(".library-series")).filter(node=>!node.hidden).length;
+     searchFeedback.textContent=matchingChapters
+      ? matchingChapters+" chapter cocok dalam "+matchingSeries+" seri."
+      : "Tidak ada chapter yang cocok. Periksa ejaan atau hapus kata pencarian.";
+    }
+   }else{
+    document.querySelectorAll("#libraryTree [hidden]").forEach(node=>node.hidden=false);
+    searchFeedback.textContent="";
+   }
   });
   const themeSwitch=document.getElementById("themeSwitch");
   let savedTheme="dark";try{savedTheme=localStorage.getItem("novelith-theme")||"dark"}catch(error){}
