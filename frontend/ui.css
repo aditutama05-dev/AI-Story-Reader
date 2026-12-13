@@ -1,0 +1,87 @@
+/* Novelith AI — workspace UI refresh. Existing controls and IDs remain untouched. */
+:root{color-scheme:dark;--bg:#0b1018;--surface:#141c28;--surface-2:#1a2635;--line:#29384b;--text:#edf2f8;--muted:#9baabd;--accent:#8fc5ff;--accent-strong:#3988d9;--good:#8bd7b2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% -20%,#1c3852 0,transparent 48%);opacity:.55;z-index:-1}
+main#main-content{width:min(100% - 40px,1180px);margin:0 auto;padding:34px 0 90px}
+.brand{display:inline-flex;align-items:center;gap:5px;color:#a9d4ff;font-size:.78rem;font-weight:800;letter-spacing:.17em}
+.brand:before{content:"N";display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#24496c;color:#d9edff;font-size:1rem;letter-spacing:0;margin-right:7px}
+h1{max-width:760px;margin:16px 0 9px;font-size:clamp(2rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.045em}
+.sub{max-width:720px;margin:0;color:#aebdce;font-size:1.02rem;line-height:1.7}
+nav.card[aria-label="Navigasi cepat"]{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;margin:26px 0 28px;padding:10px;background:#111b28ed;border:1px solid #2a394b;border-radius:15px;backdrop-filter:blur(16px);box-shadow:0 12px 32px #0004}
+nav.card[aria-label="Navigasi cepat"] h2{font-size:.78rem;color:#8294a9;text-transform:uppercase;letter-spacing:.1em;margin:0 8px 0 5px}
+nav.card[aria-label="Navigasi cepat"] ul{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+nav.card[aria-label="Navigasi cepat"] a{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border-radius:10px;color:#c8d6e5;text-decoration:none;font-size:.86rem;font-weight:650}
+nav.card[aria-label="Navigasi cepat"] a:hover,nav.card[aria-label="Navigasi cepat"] a[aria-current="location"]{background:#243c55;color:#fff}
+.card{margin:18px 0;background:linear-gradient(145deg,#172231,#131c28 72%);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 12px 36px #0002}
+.card h2{margin:0 0 10px;font-size:1.28rem;letter-spacing:-.02em}
+.card h3{font-size:1.02rem}
+.card>p:first-of-type{margin-top:0}
+.hint,.sub,small{color:var(--muted)}
+.hint{font-size:.88rem;line-height:1.65}
+label{display:block;margin:16px 0 7px;color:#cbd7e4;font-size:.88rem;font-weight:650}
+input,textarea,select{width:100%;min-height:46px;padding:12px 14px;background:#0d1621;border:1px solid #35465a;border-radius:11px;color:#f4f7fb;font:inherit;transition:border-color .16s,box-shadow .16s}
+textarea{min-height:190px;line-height:1.7;resize:vertical}
+input::placeholder,textarea::placeholder{color:#687b90}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#78b9f4;box-shadow:0 0 0 3px #3988d92a}
+button,.library-import{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;margin:8px 7px 0 0;padding:10px 16px;border:1px solid transparent;border-radius:11px;background:#a8d3ff;color:#102238;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}
+button:hover,.library-import:hover{transform:translateY(-1px);background:#c2e0ff}
+button.secondary,.library-import{background:#202f40;color:#d9e6f3;border-color:#34475c}
+button.secondary:hover,.library-import:hover{background:#293d53}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.row>div{min-width:0}
+.status{min-height:24px;margin-top:12px;color:var(--good);font-size:.9rem}
+.output{white-space:pre-wrap;line-height:1.9;color:#e7edf5;margin-top:18px}
+.output p{padding:5px 10px;border-radius:8px}
+.output p.speech-current{background:#244d70;outline:1px solid #8fc5ff}
+.speech-current-word{background:#ffe09a;color:#172231;border-radius:3px}
+.library-tree{display:grid;gap:12px;margin-top:18px}
+.library-series,.library-arc{margin:8px 0;padding:15px;border:1px solid #34475c;border-radius:13px;background:#111b27}
+.library-arc{margin-left:12px;background:#152232}
+.library-volume{margin:12px 0 12px 18px;padding:12px;border-left:2px solid #587b9e;background:#111b27}
+.library-chapter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 8px 12px}
+.library-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.library-actions button,.library-chapter button{margin:4px 4px 4px 0}
+.library-import{min-height:44px;margin:8px 7px 0 0;padding:10px 16px}
+.accessibility-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.accessibility-tools label{margin:8px 0}
+.accessibility-tools select{width:auto;min-width:140px}
+.comic-queue{display:grid;gap:10px;margin-top:12px}
+.comic-queue-list{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.comic-page{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border:1px solid #34475c;border-radius:12px;background:#111b27}
+.comic-page img{width:76px;height:96px;object-fit:contain;background:#0b121b;border-radius:8px}
+.comic-page-meta{min-width:0;overflow-wrap:anywhere}
+.comic-page-meta strong{display:block}
+.comic-page-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.comic-page-actions button{margin:0;padding:8px 10px}
+a{color:#a8d3ff}
+:focus-visible{outline:3px solid #a8d3ff;outline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-60px;background:#fff;color:#111;padding:12px;z-index:100;border-radius:8px}
+.skip-link:focus{top:12px}
+body.high-contrast{background:#000!important;color:#fff!important}
+body.high-contrast .card{background:#000;border:2px solid #fff}
+body.high-contrast .sub,body.high-contrast label,body.high-contrast .hint,body.high-contrast small{color:#fff}
+body.high-contrast input,body.high-contrast textarea,body.high-contrast select{background:#000;color:#fff;border:2px solid #fff}
+body.large-text{font-size:1.2rem}
+body.extra-large-text{font-size:1.4rem}
+body.comfortable-reading textarea,body.comfortable-reading .output{line-height:2.1;letter-spacing:.02em}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:680px){
+ main#main-content{width:min(100% - 26px,1180px);padding:22px 0 100px}
+ h1{font-size:2.25rem}
+ nav.card[aria-label="Navigasi cepat"]{top:6px;margin:20px 0;padding:8px}
+ nav.card[aria-label="Navigasi cepat"] h2{display:none}
+ nav.card[aria-label="Navigasi cepat"] ul{gap:3px}
+ nav.card[aria-label="Navigasi cepat"] a{padding:8px 11px;font-size:.82rem}
+ .card{border-radius:15px;margin:14px 0;padding:18px}
+ .row{grid-template-columns:1fr}
+ .row button{width:100%}
+ .comic-page{grid-template-columns:64px minmax(0,1fr)}
+ .comic-page img{width:64px;height:84px}
+ .comic-page-actions{grid-column:1/-1;justify-content:flex-start}
+ .accessibility-tools{align-items:stretch}
+ .accessibility-tools select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
