@@ -254,3 +254,9 @@ section:has(#accessibility-heading),section:has(#comic-heading){display:none!imp
 #main-content section[aria-labelledby="editor-heading"]>div:has(#personalApiKey){scroll-margin-top:24px}
 #personalApiKey{border-color:#397bc3;box-shadow:0 0 0 2px #176fe833}
 .app-nav a[href="#personalApiKey"] .nav-icon{font-size:21px}
+
+.app-logo{display:block;width:100%;max-width:148px;height:auto;object-fit:contain}
+@media(max-width:640px){.app-logo{width:42px;height:42px;object-fit:contain}}
+#main-content section[aria-labelledby="editor-heading"]>div:has(#personalApiKey){scroll-margin-top:24px}
+#personalApiKey{border-color:#397bc3;box-shadow:0 0 0 2px #176fe833}
+.app-nav a[href="#personalApiKey"] .nav-icon{font-size:21px}
