@@ -6,7 +6,7 @@
 >
 > Frontend diterbitkan melalui GitHub Pages dan terhubung ke FastAPI di Vercel. GitHub Actions telah memverifikasi deployment Pages serta pemeriksaan live API untuk health, konfigurasi publik, dan CORS. Fitur yang memerlukan provider (impor URL, OCR, AI narration, dan MP3) tetap memerlukan uji fungsional dengan API key provider yang valid. Halaman ini adalah dokumentasi proyek, bukan antarmuka aplikasi.
 
-Novelith AI is a personal **website** for turning novels, light novels, web novels, digital books, manga, manhwa, manhua, and comics into detailed Indonesian narration that can be read and listened to in a browser.
+Novelith AI is a focused **novel and light-novel reader**: provide a chapter URL or supported document, review its extracted text, generate a faithful Indonesian narration, listen in the browser, and download the complete MP3. See [the focused product scope](docs/PRODUCT_SCOPE.md).
 
 The product is a browser website, not a native Android or desktop application.
 
@@ -36,7 +36,7 @@ The product is a browser website, not a native Android or desktop application.
 - Optional browser speech synthesis with voice/speed selection and active-paragraph highlighting.
 - Complete-chapter MP3 generation, in-page audio playback, ±15-second seek, and MP3 download.
 - Local chapter restoration, automatic reading-position persistence, bookmark, and resume controls using browser IndexedDB.
-- URL, explicitly ordered same-domain multi-page URL, file, pasted-text, and multi-image input controls.
+- Chapter URL, supported document upload, and pasted-text input for the primary novel-reading workflow.
 - CBZ/ZIP comic archive upload with natural page ordering, plus structured panel/dialogue/thought/caption/SFX OCR and page/panel/balloon evidence selection.
 - Series → Arc → Volume → Chapter library with separate original-source and narration storage, using IndexedDB plus JSON backup/restore.
 - Configurable public API base URL in `frontend/config.js`. This file may contain a public API origin only; never put API keys or provider secrets in it.
