@@ -35,6 +35,7 @@ jobs:
           PY
           node --check /tmp/ai-story-reader.js
           node --check frontend/library.js
+          node --check frontend/ui.js
       - name: Compile backend
         working-directory: backend
         run: python -m compileall -q app

@@ -167,9 +167,9 @@ async function openNarration(chapter){if(!chapter.narration)return;$("title").va
 async function saveChapter(title,narration,originalSource){
  let found=false;
  let next=read().map(s=>({...s,arcs:(s.arcs||[]).map(a=>({...a,volumes:(a.volumes||[]).map(v=>({...v,chapters:(v.chapters||[]).map(ch=>{
-  const selected=window.currentLibraryChapterId&&ch.id===window.currentLibraryChapterId&&ch.title===title;
-  const titleMatch=!window.currentLibraryChapterId&&ch.title===title;
-  if(selected||titleMatch){found=true;return {...ch,narration,originalSource:originalSource||ch.originalSource||"",updatedAt:new Date().toISOString()}}
+  const selected=Boolean(window.currentLibraryChapterId)&&ch.id===window.currentLibraryChapterId;
+  const titleMatch=!window.currentLibraryChapterId&&!found&&ch.title===title;
+  if(selected||titleMatch){found=true;return {...ch,title,narration,originalSource:originalSource||ch.originalSource||"",updatedAt:new Date().toISOString()}}
   return ch;
  })}))}))}));
  if(!found){
@@ -185,8 +185,53 @@ async function saveChapter(title,narration,originalSource){
  await persist(next);
  status.textContent="Sumber asli dan narasi disimpan terpisah di perpustakaan.";
 }
-function exportLibrary(){const blob=new Blob([JSON.stringify({format:"ai-story-reader-library",version:1,exportedAt:new Date().toISOString(),series:read()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-story-reader-library.json";a.click();URL.revokeObjectURL(url);status.textContent="Cadangan perpustakaan diunduh."}
-async function importLibrary(file){if(!file)return;try{const data=JSON.parse(await file.text()),items=Array.isArray(data)?data:data.series;if(!Array.isArray(items))throw new Error("Format cadangan tidak dikenali.");const current=read(),merged=[...current,...items.filter(item=>item&&item.id&&!current.some(old=>old.id===item.id))];await persist(merged);status.textContent="Cadangan berhasil digabung ke perpustakaan."}catch(error){status.textContent="Impor cadangan gagal: "+error.message}}
+function exportLibrary(){const blob=new Blob([JSON.stringify({format:"ai-story-reader-library",version:1,exportedAt:new Date().toISOString(),series:read()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-story-reader-library.json";a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Cadangan perpustakaan disiapkan untuk diunduh."}
+function mergeById(currentItems,backupItems,childKey){
+ const result=Array.isArray(currentItems)?currentItems.map(item=>({...item})): [];
+ const positions=new Map(result.filter(item=>item&&item.id).map((item,index)=>[item.id,index]));
+ for(const incoming of backupItems){
+  if(!incoming||typeof incoming!=="object"||typeof incoming.id!=="string"||!incoming.id)continue;
+  const index=positions.get(incoming.id);
+  if(index===undefined){
+   result.push(incoming);
+   positions.set(incoming.id,result.length-1);
+   continue;
+  }
+  const existing=result[index];
+  const merged={...incoming,...existing};
+  if(childKey){
+   merged[childKey]=mergeById(existing[childKey],incoming[childKey],childKey==="arcs"?"volumes":childKey==="volumes"?"chapters":null);
+  }
+  result[index]=merged;
+ }
+ return result;
+}
+async function importLibrary(file){
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  const items=Array.isArray(data)?data:data.series;
+  if(!Array.isArray(items))throw new Error("Format cadangan tidak dikenali.");
+  if(items.length>10000)throw new Error("Cadangan berisi terlalu banyak seri.");
+  const validate=(list,kind,children)=>{
+   if(!Array.isArray(list))throw new Error("Struktur "+kind+" pada cadangan tidak valid.");
+   for(const [index,item] of list.entries()){
+    if(!item||typeof item!=="object"||typeof item.id!=="string"||!item.id.trim()||typeof item.title!=="string"||!item.title.trim())throw new Error(kind+" nomor "+(index+1)+" tidak memiliki ID atau judul yang valid.");
+    if(children)validate(item[children.key]??[],children.kind,children.children);
+    else if(kind==="chapter"&&typeof item.narration!=="string"&&item.narration!==undefined)throw new Error("Data narasi chapter tidak valid.");
+   }
+  };
+  validate(items,"seri",{key:"arcs",kind:"arc",children:{key:"volumes",kind:"volume",children:{key:"chapters",kind:"chapter"}}});
+  const merged=mergeById(read(),items,"arcs");
+  await persist(merged);
+  status.textContent="Cadangan berhasil digabung. Seri dan bagian yang sudah ada dipertahankan; bagian baru ditambahkan.";
+ }catch(error){
+  status.textContent="Impor cadangan gagal: "+error.message;
+ }finally{
+  const input=$("importLibrary");
+  if(input)input.value="";
+ }
+}
 $("addSeries").addEventListener("click",()=>safe(addSeries));
 $("exportLibrary").addEventListener("click",exportLibrary);
 $("importLibrary").addEventListener("change",event=>safe(()=>importLibrary(event.target.files[0])));

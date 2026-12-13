@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="title">
+<title id="title">NovelITH AI</title>
+<defs><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1766df"/><stop offset="1" stop-color="#67baff"/></linearGradient></defs>
+<g fill="url(#blue)">
+<path d="M28 179C14 112 35 53 124 12L194 0 157 65 99 106 155 76 145 119 78 151 132 130 119 165 49 199 66 156Z"/>
+<path d="M39 181C58 128 93 87 151 45L103 101 64 151Z" fill="#07101f"/>
+<path d="M51 193C73 160 102 139 137 119L126 151Z" fill="#07101f"/>
+</g>
+<path d="M215 28V191" stroke="#76baff" stroke-width="2"/>
+<text x="258" y="115" fill="#f4f6ff" font-family="Arial,Helvetica,sans-serif" font-size="77" font-weight="500" letter-spacing="-3">NovelITH</text>
+<text x="590" y="115" fill="#1684ff" font-family="Arial,Helvetica,sans-serif" font-size="77" font-weight="600" letter-spacing="-3">AI</text>
+<path d="M260 164H470 M557 164H735" stroke="#6db7ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M515 133L525 154 547 164 525 174 515 196 505 174 483 164 505 154Z" fill="#73baff"/>
+</svg>
