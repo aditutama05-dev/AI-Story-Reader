@@ -209,3 +209,40 @@ body.light-mode .app-brand-logo{filter:drop-shadow(0 1px 1px #17243b12)}
  #main-content .row{grid-template-columns:1fr}
  #main-content .row button{width:100%}
 }
+
+
+/* Actual application shell */
+.app-shell{min-height:100vh;display:grid;grid-template-columns:176px minmax(0,1fr);background:#080e1c}
+.app-sidebar{position:sticky;top:0;height:100vh;padding:24px 14px 18px;background:#080f20;border-right:1px solid #263758;display:flex;flex-direction:column;gap:28px}
+.app-brand{display:flex;align-items:center;gap:9px;padding:0 8px;color:#f5f7ff;text-decoration:none;font-size:14px;font-weight:850;letter-spacing:.08em}
+.app-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#1684ff,#124ba9);color:#fff;font-size:21px}
+.app-brand .brand-ai{color:#7cbcff}
+.app-nav{display:grid;gap:8px}
+.app-nav a{display:flex;align-items:center;gap:11px;min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:11px;color:#b8c5df;text-decoration:none;font-size:13px;font-weight:650}
+.app-nav a:hover,.app-nav a:focus-visible{background:#142440;color:#fff}
+.app-nav a:active{background:#1b3b66}
+.app-nav .nav-icon{width:20px;text-align:center;font-size:19px;color:#83bdff}
+.sidebar-bottom{margin-top:auto;padding:12px 8px;color:#7184a4;font-size:11px}
+#main-content{min-width:0;width:100%;max-width:1120px;margin:0 auto;padding:38px clamp(14px,4vw,52px) 48px}
+#main-content>.brand{display:none!important}
+#main-content>h1{display:block!important}
+#main-content>.sub{display:block!important}
+#main-content>nav[aria-label="Navigasi cepat"]{display:none!important}
+#library-section,#accessibility-heading,#comic-heading{display:none!important}
+#main-content section[aria-labelledby="import-heading"],
+#main-content section[aria-labelledby="editor-heading"],
+#main-content section[aria-labelledby="result-heading"]{margin:0 0 18px}
+#main-content section[aria-labelledby="import-heading"] h2,
+#main-content section[aria-labelledby="editor-heading"] h2,
+#main-content section[aria-labelledby="result-heading"] h2{font-size:20px}
+@media(max-width:640px){
+ .app-shell{grid-template-columns:60px minmax(0,1fr)}
+ .app-sidebar{height:100dvh;padding:12px 4px;gap:18px}
+ .app-brand{justify-content:center;padding:0}
+ .app-brand-name,.sidebar-bottom{display:none}
+ .app-brand-mark{width:40px;height:40px}
+ .app-nav{gap:9px}
+ .app-nav a{justify-content:center;gap:0;min-height:48px;padding:7px 2px;font-size:0}
+ .app-nav .nav-icon{font-size:21px;width:auto}
+ #main-content{padding:22px 12px 34px}
+}
