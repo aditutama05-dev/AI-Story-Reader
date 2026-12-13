@@ -12,10 +12,13 @@ PRODUCT_SCOPE = (FRONTEND.parent.parent / "docs" / "PRODUCT_SCOPE.md").read_text
 class FrontendAccessibilityTests(unittest.TestCase):
     def test_primary_product_flow_is_source_to_narration_to_downloadable_audio(self):
         self.assertIn('<div class="app-shell">', HTML)
-        self.assertIn('<aside class="app-sidebar"', HTML)
-        self.assertIn('href="#import-heading"', HTML)
-        self.assertIn('href="#editor-heading"', HTML)
-        self.assertIn('href="#result-heading"', HTML)
+        self.assertNotIn('<aside class="app-sidebar"', HTML)
+        self.assertIn('id="openApiSettings"', HTML)
+        self.assertIn('id="apiSettingsDialog"', HTML)
+        self.assertIn('id="musicSpeed"', HTML)
+        self.assertIn('id="import-heading"', HTML)
+        self.assertIn('id="result-heading"', HTML)
+        self.assertIn('id="openApiSettings"', HTML)
         self.assertIn('id="importUrl"', HTML)
         self.assertIn('id="importFile"', HTML)
         self.assertIn('id="go"', HTML)
@@ -26,10 +29,9 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn("complete mp3", PRODUCT_SCOPE.lower())
 
     def test_mobile_navigation_is_a_left_sidebar_not_a_bottom_bar(self):
-        self.assertIn(".app-shell{grid-template-columns:60px minmax(0,1fr)}", UI_CSS)
-        self.assertIn(".app-sidebar{height:100dvh", UI_CSS)
-        self.assertIn(".app-nav a{justify-content:center", UI_CSS)
-        self.assertGreater(UI_CSS.rfind(".app-sidebar{height:100dvh"), UI_CSS.rfind(".app-sidebar{position:fixed;top:auto;bottom:0"))
+        self.assertIn(".app-sidebar{display:none!important}", UI_CSS)
+        self.assertIn(".reader-top-actions", UI_CSS)
+        self.assertIn(".settings-trigger", UI_CSS)
 
     def test_secondary_tools_do_not_dominate_primary_interface(self):
         self.assertIn("#library-section", UI_CSS)
@@ -40,7 +42,7 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn('<html lang="id">', HTML)
         self.assertIn('href="#main-content"', HTML)
         self.assertIn('<main id="main-content"', HTML)
-        self.assertIn('<nav class="card" aria-label="Navigasi cepat">', HTML)
+        self.assertNotIn('<aside class="app-sidebar"', HTML)
 
     def test_primary_sections_have_accessible_names(self):
         for section_id in ("accessibility-heading", "import-heading", "comic-heading", "editor-heading", "result-heading"):
