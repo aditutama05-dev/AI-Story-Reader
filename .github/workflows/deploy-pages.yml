@@ -22,16 +22,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out production source
         uses: actions/checkout@v4
+        with:
+          path: production-source
+      - name: Check out review preview
+        uses: actions/checkout@v4
+        with:
+          ref: ui/novelith-workspace-redesign
+          path: preview-source
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: false
+      - name: Assemble production website and isolated preview
+        run: |
+          mkdir -p _site/preview
+          cp -a production-source/frontend/. _site/
+          cp -a preview-source/frontend/. _site/preview/
+          touch _site/.nojekyll _site/preview/.nojekyll
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend
+          path: _site
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
