@@ -74,6 +74,9 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn('X-Provider-API-Key', HTML)
         self.assertIn("novelith-ai-provider-key", HTML)
         self.assertIn("NOVELITH", HTML)
+        self.assertIn("Link novel", HTML)
+        self.assertIn("Audio", HTML)
+        self.assertIn("novelith-logo.png", HTML)
         self.assertIn("<title>Novelith AI", HTML)
         self.assertIn("security.hidden=!config.access_required", HTML)
     def test_url_import_surfaces_verification_warnings(self):
@@ -173,7 +176,9 @@ class FrontendAccessibilityTests(unittest.TestCase):
         for control_id in ("generateMp3", "chapterAudio", "downloadMp3", "seekBack", "seekForward", "audioVoice", "continuationUrls"):
             self.assertIn('id="' + control_id + '"', HTML)
         self.assertIn('apiFetch("/api/audio"', HTML)
-        self.assertIn('apiFetch(endpoint', HTML)
+        self.assertIn('apiFetch("/api/import/url"', HTML)
+        self.assertIn('$("go").click()', HTML)
+        self.assertIn('$("generateMp3").click()', HTML)
         self.assertIn(".cbz,.zip", HTML)
 
     def test_mp3_playback_position_is_persisted_and_restored(self):
