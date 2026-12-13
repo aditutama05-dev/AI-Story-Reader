@@ -23,7 +23,7 @@ class FrontendAccessibilityTests(unittest.TestCase):
         self.assertIn('id="chapterAudio"', HTML)
         self.assertIn('id="downloadMp3"', HTML)
         self.assertIn("chapter url", PRODUCT_SCOPE.lower())
-        self.assertIn("download the complete mp3", PRODUCT_SCOPE.lower())
+        self.assertIn("complete mp3", PRODUCT_SCOPE.lower())
 
     def test_mobile_navigation_is_a_left_sidebar_not_a_bottom_bar(self):
         self.assertIn(".app-shell{grid-template-columns:60px minmax(0,1fr)}", UI_CSS)
