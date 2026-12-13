@@ -1,8 +1,8 @@
 # Novelith AI
 
-> **Website produksi:** [NovelITH AI](https://aditutama05-dev.github.io/AI-Story-Reader/)
+> **Website produksi:** [NovelITH AI](https://aditutama05-dev.github.io/Novelith-AI/)
 >
-> **Preview UI:** [Buka preview terpisah](https://aditutama05-dev.github.io/AI-Story-Reader/preview/)
+> **Preview UI:** [Buka preview terpisah](https://aditutama05-dev.github.io/Novelith-AI/preview/)
 >
 > Frontend diterbitkan melalui GitHub Pages dan terhubung ke FastAPI di Vercel. GitHub Actions telah memverifikasi deployment Pages serta pemeriksaan live API untuk health, konfigurasi publik, dan CORS. Fitur yang memerlukan provider (impor URL, OCR, AI narration, dan MP3) tetap memerlukan uji fungsional dengan API key provider yang valid. Halaman ini adalah dokumentasi proyek, bukan antarmuka aplikasi.
 
