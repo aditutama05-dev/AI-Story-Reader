@@ -48,19 +48,15 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 </style><link rel="stylesheet" href="./ui.css"></head>
 <body><div class="app-shell">
 <aside class="app-sidebar" aria-label="Navigasi utama">
-  <a class="app-brand" href="#main-content" aria-label="Novelith AI — Beranda"><img class="app-logo" src="./novelith-logo.svg" alt="Novelith AI"></a>
-  <nav class="app-nav" aria-label="Navigasi utama">
-    <a href="#import-heading"><span class="nav-icon" aria-hidden="true">↥</span><span>Impor cerita</span></a>
-    <a href="#editor-heading"><span class="nav-icon" aria-hidden="true">✎</span><span>Narasi</span></a>
-    <a href="#result-heading"><span class="nav-icon" aria-hidden="true">♫</span><span>Pemutar audio</span></a>
-    <a href="#personalApiKey"><span class="nav-icon" aria-hidden="true">⚿</span><span>API Key</span></a>\n    <a href="#personalApiKey"><span class="nav-icon" aria-hidden="true">⚿</span><span>API Key</span></a>
+  <a class="app-brand" href="#main-content" aria-label="Novelith AI">Novelith AI</a>
+  <nav class="app-nav" aria-label="Menu utama">
+    <a href="#import-heading"><span class="nav-icon" aria-hidden="true">↗</span><span>Link novel</span></a>
+    <a href="#audio-panel"><span class="nav-icon" aria-hidden="true">♫</span><span>Audio</span></a>
   </nav>
   <div class="sidebar-bottom">Baca. Dengarkan. Simpan.</div>
 </aside>
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a><main id="main-content" tabindex="-1">
-<div class="brand" aria-label="Novelith AI">NOVELITH <span class="brand-ai">AI</span></div>
-<h1>Baca cerita dengan cara baru.</h1>
-<p class="sub">Impor chapter dari URL atau file, lalu ubah menjadi narasi bahasa Indonesia yang kronologis dan menjaga detail cerita. Pemrosesan chapter panjang dilakukan bertahap dengan konteks kesinambungan.</p>
+
 
 <nav class="card" aria-label="Navigasi cepat"><h2>Navigasi</h2><ul><li><a href="#library-heading">Perpustakaan cerita</a></li><li><a href="#accessibility-heading">Aksesibilitas</a></li><li><a href="#import-heading">Impor cerita</a></li><li><a href="#comic-heading">Manga dan manhwa</a></li><li><a href="#editor-heading">Editor chapter</a></li><li><a href="#result-heading">Hasil narasi</a></li></ul></nav>
 <section class="card" aria-labelledby="library-heading" id="library-section">
@@ -85,9 +81,10 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 </div>
 </section>
 
-<section class="card" aria-labelledby="import-heading">
-<h2 id="import-heading">1. Impor sumber cerita</h2>
-<label for="url">URL chapter / halaman cerita</label><div class="row"><input id="url" type="url" placeholder="https://..."><button id="importUrl">Ambil dari URL</button></div>
+<section class="card" aria-labelledby="import-heading" id="link-panel">
+<h2 id="import-heading">Masukkan link novel</h2>
+<div class="row"><input id="url" type="url" aria-label="Link novel" placeholder="Tempel link chapter di sini"><button id="importUrl">Buka</button></div>
+<p id="readerStatus" class="status" role="status" aria-live="polite">Tempel link chapter untuk mulai.</p>
 <label for="continuationUrls">URL halaman lanjutan chapter (opsional, satu URL per baris)</label><textarea id="continuationUrls" rows="3" placeholder="Masukkan hanya halaman lanjutan dari chapter yang sama, sesuai urutan baca. Jangan masukkan URL chapter berikutnya."></textarea>
 <p class="hint">Website yang memblokir akses otomatis atau memerlukan login mungkin tidak bisa diimpor. Gunakan salin-tempel sebagai alternatif.</p>
 <label for="file">Upload file</label><input id="file" type="file" accept=".epub,.pdf,.txt,.md,.html,.htm,.docx">
@@ -127,7 +124,7 @@ small{color:#9db4ca}.library-tree{margin-top:16px;display:grid;gap:12px}.library
 <button id="go">Buat narasi</button><div class="status" id="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
 </section>
 
-<section class="card" aria-labelledby="result-heading"><h2 id="result-heading">4. Hasil narasi</h2>
+<section class="card" aria-labelledby="result-heading" id="audio-panel"><h2 id="result-heading">Audio</h2>
 <div role="group" aria-label="Kontrol pembacaan suara">
 <button id="play" type="button">Putar narasi dengan TTS</button><button id="pause" type="button" class="secondary">Jeda</button><button id="resume" type="button" class="secondary">Lanjutkan</button><button id="stop" type="button" class="secondary">Hentikan suara</button>
 <label for="speechRate">Kecepatan suara</label><select id="speechRate"><option value="0.75">0,75× lambat</option><option value="0.9">0,9×</option><option value="1" selected>Normal</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option><option value="1.5">1,5×</option></select>
@@ -605,7 +602,7 @@ async function importResponse(response){
 $("importUrl").addEventListener("click",async()=>{
  const url=$("url").value.trim();if(!url){$("status").textContent="Masukkan URL chapter.";return}
  $("importUrl").disabled=true;$("status").textContent="Mengambil halaman...";
- try{const continuations=$("continuationUrls").value.split(/\n+/).map(value=>value.trim()).filter(Boolean);const urls=[url,...continuations];const endpoint=urls.length>1?"/api/import/urls":"/api/import/url";const payload=urls.length>1?{urls}:{url};await importResponse(await apiFetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}))}
+ try{const response=await apiFetch("/api/import/url",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});await importResponse(response);$("readerStatus").textContent="Link berhasil dibaca. Sedang membuat narasi...";$("go").click()}
  catch(e){$("status").textContent="Impor gagal: "+e.message}finally{$("importUrl").disabled=false}
 });
 
@@ -661,7 +658,7 @@ $("go").addEventListener("click",async()=>{
   renderNarration(data.narration);
   await persistNewChapter($("title").value||"Chapter tanpa judul",data.narration);
   await window.storyLibrary?.saveChapter($("title").value||"Chapter tanpa judul",data.narration,body.text);
-  $("status").textContent="Selesai · "+data.provider+" / "+data.model+" · "+data.chunks_processed+" potongan";
+  $("status").textContent="Selesai · "+data.provider+" / "+data.model+" · "+data.chunks_processed+" potongan";$("readerStatus").textContent="Narasi siap. Sedang membuat audio...";$("generateMp3").click();
  }catch(e){$("status").textContent="Belum berhasil: "+e.message}finally{$("go").disabled=false}
 });
 
@@ -895,7 +892,7 @@ $("generateMp3").addEventListener("click",async()=>{
   generatedAudioUrl=URL.createObjectURL(blob);$("chapterAudio").src=generatedAudioUrl;
   $("downloadMp3").href=generatedAudioUrl;$("downloadMp3").hidden=false;
   $("seekBack").disabled=false;$("seekForward").disabled=false;
-  $("status").textContent="MP3 lengkap berhasil disusun dari "+segments.length+" segmen. Audio siap diputar atau diunduh.";
+  $("status").textContent="MP3 lengkap berhasil disusun dari "+segments.length+" segmen. Audio siap diputar atau diunduh.";$("readerStatus").textContent="Audio siap diputar dan diunduh.";
  }catch(error){$("status").textContent="MP3 gagal dibuat: "+error.message}
  finally{button.disabled=false}
 });
